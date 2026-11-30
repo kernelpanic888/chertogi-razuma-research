@@ -25,3 +25,7 @@ Accepted bounded review improvements: descriptive conditions and ontological pri
 ## Revision 0.4 / Редакция 0.4
 
 Author approved positioning in dialogue with tradition. Added bounded readings of Bateson (1970 lecture) and Kant (A11/B25) with primary references. Distinguished inherited support, authorial assembly and the open metaphysical hypothesis. Neither historical novelty nor complete reducibility is presumed. Every bridge should identify its adopted premise, added construction, resulting claim and remaining obligation. RU/EN revised together; canonical IF-0.2, original source extractions and runtime JS preserved. No new Lean runs.
+
+## Authorial term-history clarification / Происхождение выражения
+
+Aleksey Salkutsan reports that his use of “first distinction” preceded his acquaintance with Laws of Form and Spencer-Brown’s use of the expression. The connection was identified later. This author-reported history is not a claim of historical priority, independently verified chronology or novelty of the entire conception. RU/EN clarification added with the author’s approval; canonical IF-0.2 and source extractions unchanged.
