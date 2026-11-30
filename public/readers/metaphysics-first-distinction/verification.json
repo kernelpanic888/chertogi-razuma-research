@@ -1,0 +1,19 @@
+{
+  "edition": "0.2",
+  "languages": [
+    "ru",
+    "en"
+  ],
+  "chapters_per_language": 15,
+  "IF02_original_RU_subtree": "identical",
+  "new_proof_runs": false,
+  "source_pages_checked": 39,
+  "source_pages_200": 38,
+  "source_pages_404": 1,
+  "publication_status": "working-draft",
+  "browser_qa": "RU/EN covers viewed; language toggle and narrow layout checked at actual 578px; no horizontal overflow; narrower 390px not attained by browser viewport",
+  "build": "PASS",
+  "site_tests": "8/8 PASS",
+  "homepage_IF02_unchanged": true,
+  "prior_banners_unchanged": 29
+}

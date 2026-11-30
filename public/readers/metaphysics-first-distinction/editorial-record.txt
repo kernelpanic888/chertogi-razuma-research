@@ -1,0 +1,9 @@
+MP-CANON-01 · Editorial record / Редакторский журнал
+30 November 2026 · working edition 0.2
+Author of primary works and programme: Aleksey Anatolyevich Salkutsan.
+Lina: AI assistant, source checks, editorial assembly, translation and cover integration.
+B01-B05 recovered from the available earlier conversation; B06-B17 are editorial proposals.
+IF-0.2 preserved as the original parsed source subtree in the Russian reading. Its original English text is retained in the English reading.
+No new Lean/ATP execution, empirical experiment or consciousness test.
+RU and EN contain the full editorial reading. Primary-source appendix remains in the source languages.
+No DOI, ORCID work entry or release tag has been created for this treatise.

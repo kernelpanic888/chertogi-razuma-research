@@ -1,0 +1,17 @@
+# MP-CANON-01 · Metaphysics of the First Distinction / Метафизика первого различия
+
+30 November 2026 · working philosophical treatise 0.2 · Aleksey Anatolyevich Salkutsan.
+
+[Reader](https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/metaphysics-first-distinction/) · [Source](../public/readers/metaphysics-first-distinction/index.html).
+
+## English
+
+A full RU/EN editorial reading connects the first distinction, interface, information, trace, memory, boundary of self, consciousness, freedom and meaning. IF-0.2 remains an unchanged primary-source block in the Russian reading; its original English wording is used in the English reading. Twenty embedded original-language source extractions preserve provenance separately from the exposition. B01–B05 were recovered from the prior agreed text; B06–B17 remain editorial proposals. Lina is the AI assistant for editorial assembly, translation, cover generation and integration.
+
+The original cover has no embedded lettering. Live bilingual HTML supplies title, author and draft status. The same locally optimized illustration is used for the reader and the newest homepage banner. No new Lean/ATP runs, empirical experiments, consciousness tests, DOI, ORCID work entry or release tag are claimed.
+
+## Русский
+
+Полный RU/EN ридер соединяет первое различие, интерфейс, информацию, след, память, границу самости, сознание, свободу и смысл. IF-0.2 сохранён исходным блоком, без переписывания. Двадцать текстовых извлечений первоисточников отделены от редакторского изложения. B01–B05 восстановлены по согласованному тексту; B06–B17 — редакторские предложения, требующие содержательной авторской вычитки. Лина — ИИ-ассистент: сборка, перевод, обложка и интеграция.
+
+Граница: метафизический трактат не объявлен доказательством сознания, универсальной физики или всех философских переходов. Любовь и абсолют остаются открытыми авторскими разделами. Публикация рабочего текста не снимает этих ограничений.
