@@ -1,9 +1,6 @@
 {
-  "edition": "0.3",
-  "languages": [
-    "ru",
-    "en"
-  ],
+  "edition": "0.4",
+  "languages": ["ru", "en"],
   "chapters_per_language": 15,
   "IF02_original_RU_subtree": "identical",
   "new_proof_runs": false,
@@ -23,5 +20,12 @@
     "runtime_JS": "unchanged",
     "local_anchors": "PASS",
     "formal_source_read": "Question.lean at 2b3b9fe; no build rerun"
+  },
+  "revision_04_checks": {
+    "scope": "Bateson, Kant, adopted support / authorial assembly / open hypothesis",
+    "IF02": "unchanged",
+    "source_extractions": "unchanged",
+    "runtime_JS": "unchanged",
+    "new_lean_run": false
   }
 }

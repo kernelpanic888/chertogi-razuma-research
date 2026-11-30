@@ -1,0 +1,13 @@
+{
+  "edition": "0.4",
+  "date": "2026-11-30",
+  "changes": [
+    "Bateson and Kant primary references added",
+    "Inherited support, authorial assembly and metaphysical hypothesis distinguished",
+    "Bridge-comparison obligations made explicit",
+    "No automatic novelty or reducibility claim",
+    "Navigation label corrected to canonical IF-0.2"
+  ],
+  "IF02": "unchanged",
+  "new_lean_run": false
+}

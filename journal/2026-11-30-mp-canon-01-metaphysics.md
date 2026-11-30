@@ -16,9 +16,12 @@ The original cover has no embedded lettering. Live bilingual HTML supplies title
 
 Граница: метафизический трактат не объявлен доказательством сознания, универсальной физики или всех философских переходов. Любовь и абсолют остаются открытыми авторскими разделами. Публикация рабочего текста не снимает этих ограничений.
 
-
 ## Revision 0.3 / Редакция 0.3
 
 Accepted bounded review improvements: descriptive conditions and ontological primacy separated in B01; system-use and the regulator counterexample added to B06; four distinct freedom questions and the limit of self-modification stated in B08. Standard triangle inequality identified as such; two English phrases clarified. Bounded positioning against four primary traditions added. Question.lean at fixed TLFL commit 2b3b9fe is linked and copied with MinimumContact.lean; no new proof execution.
 
 По согласованию автора приняты обоснованные уточнения B01/B06/B08. Любовь и абсолют остаются открытыми. IF-0.2 и извлечения первоисточников сохранены; внешние сопоставления не заявляют заимствования, переоткрытия или доказанной новизны.
+
+## Revision 0.4 / Редакция 0.4
+
+Author approved positioning in dialogue with tradition. Added bounded readings of Bateson (1970 lecture) and Kant (A11/B25) with primary references. Distinguished inherited support, authorial assembly and the open metaphysical hypothesis. Neither historical novelty nor complete reducibility is presumed. Every bridge should identify its adopted premise, added construction, resulting claim and remaining obligation. RU/EN revised together; canonical IF-0.2, original source extractions and runtime JS preserved. No new Lean runs.
