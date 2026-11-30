@@ -1,5 +1,5 @@
 {
-  "edition": "0.2",
+  "edition": "0.3",
   "languages": [
     "ru",
     "en"
@@ -15,5 +15,13 @@
   "build": "PASS",
   "site_tests": "8/8 PASS",
   "homepage_IF02_unchanged": true,
-  "prior_banners_unchanged": 29
+  "prior_banners_unchanged": 29,
+  "revision_03_checks": {
+    "html_structure": "PASS",
+    "IF02": "unchanged",
+    "original_source_extractions": "unchanged",
+    "runtime_JS": "unchanged",
+    "local_anchors": "PASS",
+    "formal_source_read": "Question.lean at 2b3b9fe; no build rerun"
+  }
 }

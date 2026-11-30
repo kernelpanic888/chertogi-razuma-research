@@ -1,0 +1,21 @@
+{
+  "edition": "0.3",
+  "date": "2026-11-30",
+  "basis": "author authorized adoption of justified review points",
+  "changes": [
+    "B01 descriptive condition separated from ontological hypothesis; binary form acknowledged",
+    "B06 system itself uses distinction; regulator counterexample and insufficiency for subjecthood explicit",
+    "B08 four separate questions; authorship of reasons not established",
+    "triangle inequality identified as standard result",
+    "two English phrasing corrections",
+    "bounded comparison with four primary traditions",
+    "fixed-commit Question.lean and local copies; no fresh proof run"
+  ],
+  "canonical_IF02": "unchanged",
+  "source_extractions": "unchanged",
+  "formal_commit": "2b3b9fe84170a463d2e31b71cc08b72eb013306e",
+  "formal_files": {
+    "Question.lean": "ab36caabdb791d67ca3be056510f57b6d27f4c0ab91fc28bf98528407292d7e1",
+    "MinimumContact.lean": "319b417e79c2a6e61bab5265ed72994c0be821ce2c235b9aef1839c8f711eeaf"
+  }
+}

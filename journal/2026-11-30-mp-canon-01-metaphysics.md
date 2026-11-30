@@ -15,3 +15,10 @@ The original cover has no embedded lettering. Live bilingual HTML supplies title
 Полный RU/EN ридер соединяет первое различие, интерфейс, информацию, след, память, границу самости, сознание, свободу и смысл. IF-0.2 сохранён исходным блоком, без переписывания. Двадцать текстовых извлечений первоисточников отделены от редакторского изложения. B01–B05 восстановлены по согласованному тексту; B06–B17 — редакторские предложения, требующие содержательной авторской вычитки. Лина — ИИ-ассистент: сборка, перевод, обложка и интеграция.
 
 Граница: метафизический трактат не объявлен доказательством сознания, универсальной физики или всех философских переходов. Любовь и абсолют остаются открытыми авторскими разделами. Публикация рабочего текста не снимает этих ограничений.
+
+
+## Revision 0.3 / Редакция 0.3
+
+Accepted bounded review improvements: descriptive conditions and ontological primacy separated in B01; system-use and the regulator counterexample added to B06; four distinct freedom questions and the limit of self-modification stated in B08. Standard triangle inequality identified as such; two English phrases clarified. Bounded positioning against four primary traditions added. Question.lean at fixed TLFL commit 2b3b9fe is linked and copied with MinimumContact.lean; no new proof execution.
+
+По согласованию автора приняты обоснованные уточнения B01/B06/B08. Любовь и абсолют остаются открытыми. IF-0.2 и извлечения первоисточников сохранены; внешние сопоставления не заявляют заимствования, переоткрытия или доказанной новизны.
