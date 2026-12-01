@@ -30,14 +30,51 @@
   },
   "readers": [
     {
+      "id": "MATH-PLAY-01",
+      "titleRu": "Математическая песочница",
+      "titleEn": "Mathematical Playground",
+      "publicPath": "/readers/mathematical-blackboard/",
+      "sourcePath": "public/readers/mathematical-blackboard/index.html",
+      "journalPaths": ["journal/2026-12-01-mathematical-playground.md"],
+      "formalUrls": [],
+      "status": "interactive-playground",
+      "openSeams": [
+        "Finite wireframe and escape-time approximations; TMI interpretations are not mathematical proofs or physical results. No Lean theorem, DOI or release tag is claimed."
+      ]
+    },
+    {
+      "id": "MP-CANON-01",
+      "titleRu": "Метафизика первого различия",
+      "titleEn": "Metaphysics of the First Distinction",
+      "publicPath": "/readers/metaphysics-first-distinction/",
+      "sourcePath": "public/readers/metaphysics-first-distinction/index.html",
+      "journalPaths": ["journal/2026-11-30-mp-canon-01-metaphysics.md"],
+      "formalUrls": [],
+      "status": "open-author-review",
+      "openSeams": [
+        "B06–B17 are editorial proposals, not independently verified consciousness or physics results. Love and the absolute remain open authorial chapters. No DOI or release tag."
+      ]
+    },
+    {
+      "id": "IG-LM-01",
+      "titleRu": "Геометрия интерфейса × Луи Мориссетт",
+      "titleEn": "Interface Geometry × Louis Morissette",
+      "publicPath": "/readers/interface-geometry-louis-morissette/",
+      "sourcePath": "public/readers/interface-geometry-louis-morissette/index.html",
+      "journalPaths": ["journal/2026-11-27-ig-lm-interface-boundary.md"],
+      "formalUrls": [],
+      "status": "research-draft",
+      "openSeams": [
+        "Independent full audit of the SU(2) paper is not performed; finite Z2 laboratory is not the SU(2) model."
+      ]
+    },
+    {
       "id": "PC-01",
       "titleRu": "От ответа — к доказательству",
       "titleEn": "From an answer to a proof",
       "publicPath": "/readers/lean-proof-companion/",
       "sourcePath": "public/readers/lean-proof-companion/index.html",
-      "journalPaths": [
-        "journal/2026-11-18-pc01-lean-proof-companion.md"
-      ],
+      "journalPaths": ["journal/2026-11-18-pc01-lean-proof-companion.md"],
       "formalUrls": [
         "https://github.com/kernelpanic888/lean-proof-companion/tree/main/reader/research"
       ],
@@ -47,14 +84,25 @@
       ]
     },
     {
+      "id": "WG-01",
+      "titleRu": "Кто сказал, что это зелёный?",
+      "titleEn": "Who Said It Was Green?",
+      "publicPath": "/readers/what-green-means/",
+      "sourcePath": "public/readers/what-green-means/index.html",
+      "journalPaths": ["journal/2026-11-15-what-green-means.md"],
+      "formalUrls": [],
+      "status": "open-formal-model",
+      "openSeams": [
+        "The comparison model leaves the observer’s subjective experience and the physical realization of the two branches open."
+      ]
+    },
+    {
       "id": "NS-01",
       "titleRu": "Ничто ускользает там, где начинается речь: назвать его — уже подменить отсутствие образом",
       "titleEn": "Nothingness slips away where speech begins: to name it is already to substitute an image for absence",
       "publicPath": "/readers/nothingness-and-speech/",
       "sourcePath": "public/readers/nothingness-and-speech/index.html",
-      "journalPaths": [
-        "journal/2026-11-11-nothingness-and-speech.md"
-      ],
+      "journalPaths": ["journal/2026-11-11-nothingness-and-speech.md"],
       "formalUrls": [],
       "status": "open-formal-model",
       "openSeams": [
@@ -67,9 +115,7 @@
       "titleEn": "Ontological Honesty",
       "publicPath": "/readers/ontological-honesty/",
       "sourcePath": "public/readers/ontological-honesty/index.html",
-      "journalPaths": [
-        "journal/2026-11-03-oh-01-ontological-honesty.md"
-      ],
+      "journalPaths": ["journal/2026-11-03-oh-01-ontological-honesty.md"],
       "formalUrls": [
         "https://github.com/kernelpanic888/chertogi-razuma-research/blob/8c7a43c308b4238763c04baa3961bcb8370415e6/research/ontological-honesty/Core.lean"
       ],
@@ -334,9 +380,7 @@
       "titleEn": "The Mirror Interface",
       "publicPath": "/readers/mirror-interface/",
       "sourcePath": "public/readers/mirror-interface/index.html",
-      "journalPaths": [
-        "journal/2026-10-31-mi-01-mirror-interface.md"
-      ],
+      "journalPaths": ["journal/2026-10-31-mi-01-mirror-interface.md"],
       "formalUrls": [],
       "runtimeUrls": [
         "https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/mirror-interface/"
@@ -353,9 +397,7 @@
       "titleEn": "The Edge of Reality",
       "publicPath": "/readers/edge-of-reality/",
       "sourcePath": "public/readers/edge-of-reality/index.html",
-      "journalPaths": [
-        "journal/2026-11-01-er-01-edge-of-reality.md"
-      ],
+      "journalPaths": ["journal/2026-11-01-er-01-edge-of-reality.md"],
       "formalUrls": [
         "https://github.com/kernelpanic888/chertogi-razuma-research/blob/main/research/edge-of-reality/lean/ER01/Core.lean"
       ],
@@ -395,9 +437,7 @@
       "url": "https://github.com/kernelpanic888/TMI-Lean-Formal-Library/releases/tag/pm01-hypothesis-orbit-geometry-v0.2.0",
       "exportPath": "exports/chertogi_first_distinction_public/readers/poetry-of-mathematics",
       "sourceMapPath": "exports/chertogi_first_distinction_public/SOURCE_MAP.md",
-      "readerIds": [
-        "PM-01"
-      ],
+      "readerIds": ["PM-01"],
       "securityBoundary": "lean-wrapper-vampire-e-pass-at-release",
       "claimBoundary": "abstract-orbit-gate-not-fisher-rao-identification-or-world-validation"
     }
@@ -562,6 +602,11 @@
       "from": "PC-01",
       "to": "CI-01",
       "kind": "corpus-return"
+    },
+    {
+      "from": "MP-CANON-01",
+      "to": "CI-01",
+      "relation": "source-trace-and-editorial-return"
     }
   ]
 }

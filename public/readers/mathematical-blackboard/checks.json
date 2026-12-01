@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-01",
+  "language": "ru",
+  "checks": [
+    "torus render PASS",
+    "cube render PASS",
+    "saddle render PASS",
+    "wave render PASS",
+    "cone render PASS",
+    "mandel render PASS",
+    "graph render PASS",
+    "Dimensions 2–5: 4/4, 8/12, 16/32, 32/80; degree n; finite projections across 25 angle pairs PASS",
+    "Dimension selector and inactive angle controls PASS",
+    "Mandelbrot reference orbits PASS",
+    "Graph threshold extremes PASS",
+    "All parameter endpoints PASS",
+    "Keyboard, animation, reset PASS",
+    "Offline dependencies PASS"
+  ],
+  "segmentsDrawn": 60334,
+  "limitation": "DOM/Canvas mock execution; visual browser verification blocked by local file URL policy."
+}
