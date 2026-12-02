@@ -19,3 +19,7 @@ Experimental source: https://github.com/kernelpanic888/interface-physics-lab/tre
 IPD-08 canonical4/4, conditional-family16/16, all-method20/24 FAIL. IPD-09 newR13/R14 canonical4/4, ridge27/28, all-method39/48 FAIL. Numerical conditioning and mixed method controls do not establish a causal mechanism or universal law. Same apparatus; dependent edges; channel↔node identity still assumed. Missing originalv0.11 and inaccessible supplementary source views are recorded, not silently closed. No DOI, external certification, release tag or Lean theorem created.
 
 Салкуцан Алексей — исследовательское направление; Лина — ИИ-ассистент: код, расчёты, проверка, ридер и публикация по поручению владельца. Исходные физические данные принадлежат указанным авторам датасета.
+
+## Editorial update / Редакционное обновление первого экрана
+
+At the owner’s request, the first screen now states the actual result: a non-monotonic graph-edge distinguishability profile for the selected conditional model; IPD-09 R13/R14 primary4/4, all-method39/48 and robustness FAIL. Open reproducibility evidence and the unresolved channel mapping appear together. The original question and philosophical epigraph remain in a collapsible context block. No new experiment or scientific claim was introduced. RU/EN preserved.

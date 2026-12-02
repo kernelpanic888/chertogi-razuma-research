@@ -381,6 +381,80 @@
           color: #333;
         }
       }
+
+      .hero-results {
+        margin-top: 22px;
+      }
+      .hero-results h2 {
+        font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+        margin: 0 0 12px;
+      }
+      .hero-results .result-lead {
+        max-width: 930px;
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+      .hero-findings {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .hero-finding {
+        padding: 14px;
+        border: 1px solid var(--line);
+        background: #07130ed9;
+      }
+      .hero-finding strong {
+        display: block;
+        color: var(--green);
+        font-size: 1.6rem;
+        line-height: 1.2;
+        margin-bottom: 8px;
+      }
+      .hero-finding p {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+      .hero-finding.is-limit strong {
+        color: var(--red);
+      }
+      .hero-results .boundary {
+        font-size: 0.95rem;
+        line-height: 1.55;
+        margin: 16px 0;
+      }
+      .hero-evidence {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        font-size: 0.95rem;
+      }
+      .hero-context {
+        border-top: 1px solid var(--line);
+        margin-top: 20px;
+        padding-top: 12px;
+      }
+      .hero-context summary {
+        color: var(--muted);
+        cursor: pointer;
+      }
+      @media (max-width: 650px) {
+        .hero-findings {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .hero-finding {
+          display: grid;
+          grid-template-columns: 95px 1fr;
+          align-items: start;
+          gap: 12px;
+        }
+        .hero-finding strong {
+          font-size: 1.3rem;
+        }
+      }
     </style>
     <link
       rel="canonical"
@@ -431,34 +505,128 @@
         >
           В поисках физики интерфейса
         </h1>
-        <p
-          class="subtitle"
-          data-ru="Детерминизм, предсказуемость и обнаружимость"
-          data-en="Determinism, Predictability, and Detectability"
-        >
-          Детерминизм, предсказуемость и обнаружимость
-        </p>
-        <p
-          data-ru="При каких условиях можно предсказать возникновение взаимодействия, обнаружить его по измерениям и установить его физическую природу?"
-          data-en="Under what conditions can we predict the emergence of an interaction, detect it in measurements, and establish its physical nature?"
-        >
-          При каких условиях можно предсказать возникновение взаимодействия,
-          обнаружить его по измерениям и установить его физическую природу?
-        </p>
-        <div
-          class="quote"
-          data-ru="Свобода заканчивается там, где начинается реализация."
-          data-en="Freedom ends where realization begins."
-        >
-          Свобода заканчивается там, где начинается реализация.
+        <div class="hero-results" id="research-outcome">
+          <div
+            class="tag"
+            data-ru="Что удалось обнаружить"
+            data-en="What we found"
+          >
+            Что удалось обнаружить
+          </div>
+          <h2
+            class=""
+            data-ru="Различимость связей меняется немонотонно."
+            data-en="Link distinguishability varies non-monotonically."
+          >
+            Различимость связей меняется немонотонно.
+          </h2>
+          <p
+            class="result-lead"
+            data-ru="На экспериментальных записях выбранная условная модель лучше отличала рёбра заданного графа от альтернатив при слабом и сильном сопряжении, чем при промежуточном. Этот профиль воспроизвёлся на новых конфигурациях R13/R14."
+            data-en="In the experimental recordings, the selected conditional model distinguished edges of the given graph from alternatives better at weak and strong coupling than at intermediate coupling. This profile replicated on new configurations R13/R14."
+          >
+            На экспериментальных записях выбранная условная модель лучше
+            отличала рёбра заданного графа от альтернатив при слабом и сильном
+            сопряжении, чем при промежуточном. Этот профиль воспроизвёлся на
+            новых конфигурациях R13/R14.
+          </p>
+          <div class="hero-findings">
+            <div class="hero-finding">
+              <strong>4/4</strong>
+              <p
+                class=""
+                data-ru="Основные сравнения на новых R13/R14 прошли заранее заданный критерий IPD-09."
+                data-en="Primary contrasts on new R13/R14 passed the prespecified IPD-09 criterion."
+              >
+                Основные сравнения на новых R13/R14 прошли заранее заданный
+                критерий IPD-09.
+              </p>
+            </div>
+            <div class="hero-finding is-limit">
+              <strong>39/48</strong>
+              <p
+                class=""
+                data-ru="Положительных сравнений по всем методам. Общий критерий устойчивости не выполнен: результат зависит от алгоритма и регуляризации."
+                data-en="Positive contrasts across all methods. Overall robustness failed: the result depends on the algorithm and regularization."
+              >
+                Положительных сравнений по всем методам. Общий критерий
+                устойчивости не выполнен: результат зависит от алгоритма и
+                регуляризации.
+              </p>
+            </div>
+            <div class="hero-finding">
+              <strong class="" data-ru="Открытый след" data-en="Open evidence"
+                >Открытый след</strong
+              >
+              <p
+                class=""
+                data-ru="Код, протоколы, архивы и отрицательные результаты сохранены. Повторный расчёт основной модели на 20 общих условиях совпал точно."
+                data-en="Code, protocols, archives and negative results are preserved. Recomputing the canonical model at 20 shared conditions reproduced the earlier values exactly."
+              >
+                Код, протоколы, архивы и отрицательные результаты сохранены.
+                Повторный расчёт основной модели на 20 общих условиях совпал
+                точно.
+              </p>
+            </div>
+          </div>
+          <div
+            class="boundary"
+            data-ru="Граница вывода: конфигурации одной установки, а не независимые физические платформы. Соответствие каналов узлам ещё не подтверждено. Причинный механизм, универсальный закон и прогноз возникновения связи не установлены."
+            data-en="Claim boundary: configurations of one apparatus, not independent physical platforms. Channel-to-node mapping is still unverified. A causal mechanism, universal law and prediction of interaction onset have not been established."
+          >
+            Граница вывода: конфигурации одной установки, а не независимые
+            физические платформы. Соответствие каналов узлам ещё не
+            подтверждено. Причинный механизм, универсальный закон и прогноз
+            возникновения связи не установлены.
+          </div>
+          <div class="hero-evidence">
+            <a
+              href="#ipd09"
+              data-ru="Результаты IPD-09"
+              data-en="IPD-09 results"
+              >Результаты IPD-09</a
+            ><a href="#ipd08" data-ru="Спектр IPD-08" data-en="IPD-08 spectrum"
+              >Спектр IPD-08</a
+            >
+          </div>
         </div>
-        <div
-          class="caption"
-          data-ru="Философский эпиграф, не физический закон."
-          data-en="A philosophical epigraph, not a physical law."
-        >
-          Философский эпиграф, не физический закон.
-        </div>
+        <details class="hero-context">
+          <summary
+            class=""
+            data-ru="Исходный вопрос и философский контекст"
+            data-en="Original question and philosophical context"
+          >
+            Исходный вопрос и философский контекст
+          </summary>
+          <p
+            class="subtitle"
+            data-ru="Детерминизм, предсказуемость и обнаружимость"
+            data-en="Determinism, Predictability, and Detectability"
+          >
+            Детерминизм, предсказуемость и обнаружимость
+          </p>
+          <p
+            data-ru="При каких условиях можно предсказать возникновение взаимодействия, обнаружить его по измерениям и установить его физическую природу?"
+            data-en="Under what conditions can we predict the emergence of an interaction, detect it in measurements, and establish its physical nature?"
+          >
+            При каких условиях можно предсказать возникновение взаимодействия,
+            обнаружить его по измерениям и установить его физическую природу?
+          </p>
+          <div
+            class="quote"
+            data-ru="Свобода заканчивается там, где начинается реализация."
+            data-en="Freedom ends where realization begins."
+          >
+            Свобода заканчивается там, где начинается реализация.
+          </div>
+          <div
+            class="caption"
+            data-ru="Философский эпиграф, не физический закон."
+            data-en="A philosophical epigraph, not a physical law."
+          >
+            Философский эпиграф, не физический закон.
+          </div>
+        </details>
       </div>
       <nav aria-label="Contents">
         <a href="#s1" data-ru="01 Детерминизм" data-en="01 Determinism"
