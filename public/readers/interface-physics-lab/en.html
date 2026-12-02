@@ -6927,7 +6927,7 @@
           : tr("Скрыть метки истины", "Hide ground-truth overlays");
         $("blind").setAttribute("aria-pressed", String(blind));
       }
-      $("ru").onclick = () => language("en");
+      $("ru").onclick = () => language("ru");
       $("en").onclick = () => language("en");
       for (const k of Object.keys(defaults))
         $(k).addEventListener("input", render);
