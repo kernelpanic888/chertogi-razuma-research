@@ -1,0 +1,17 @@
+{
+  "readerVersion": "0.12",
+  "experimentSourceCommit": "05651de1887d5a021153dd84adee450df5cc6dd0",
+  "originalReader": "reader/index.html in interface-physics-lab",
+  "publicationChanges": [
+    "site return links",
+    "canonical and language routes",
+    "immutable evidence links",
+    "Library and homepage discovery"
+  ],
+  "banner": {
+    "path": "public/assets/banners/interface-physics-lab.webp",
+    "generator": "built-in image generation",
+    "purpose": "artistic illustration, not measured data",
+    "prompt": "Panoramic dark emerald electronic oscillator laboratory; mint and gold circuit nodes, oscilloscope waveforms and a translucent spectral valley; quiet dark left area for live HTML title; subtle squared grid; no text, numbers, labels, logos or watermark."
+  }
+}

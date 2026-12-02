@@ -1,0 +1,21 @@
+# IPD-LAB · В поисках физики интерфейса / In Search of the Physics of Interfaces
+
+2026-12-03 · cumulative RU/EN reader v0.12 · experimental research draft.
+
+## Distinction / Различие
+
+Model-dependent detectability differs from physical coupling and causal identification. Наблюдаемость зависит от метода и не тождественна физической природе взаимодействия.
+
+## Transition / Переход
+
+Imported the existing cumulative IPD-01–09 reader without replacing its historical negative results. Added public corpus/source returns, language-specific entry, thematic illustrated banner, Library card and discovery routes. Original v0.10 preserved in the experimental Git; original v0.11 not recovered, reconstruction explicitly labelled.
+
+## Trace / След
+
+Experimental source: https://github.com/kernelpanic888/interface-physics-lab/tree/05651de1887d5a021153dd84adee450df5cc6dd0 . IPD-09 preregistration6a8c006 precedes R13/R14 access. IPD-08 all1212 D values,50904 local rows and global rankings audited from original ZIP. IPD-09 computed80 raw recordings,480 method-condition rows;30 tests passed. Dataset Vera-Ávila et al., https://doi.org/10.5281/zenodo.3521009 . Source/publication integration does not constitute a fresh experiment.
+
+## Return / Возврат и границы
+
+IPD-08 canonical4/4, conditional-family16/16, all-method20/24 FAIL. IPD-09 newR13/R14 canonical4/4, ridge27/28, all-method39/48 FAIL. Numerical conditioning and mixed method controls do not establish a causal mechanism or universal law. Same apparatus; dependent edges; channel↔node identity still assumed. Missing originalv0.11 and inaccessible supplementary source views are recorded, not silently closed. No DOI, external certification, release tag or Lean theorem created.
+
+Салкуцан Алексей — исследовательское направление; Лина — ИИ-ассистент: код, расчёты, проверка, ридер и публикация по поручению владельца. Исходные физические данные принадлежат указанным авторам датасета.
