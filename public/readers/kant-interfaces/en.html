@@ -908,9 +908,8 @@
           <a href="#axioms">axioms</a>).
         </p>
         <p>
-          The reader includes three initial axioms, a first lemma, an
-          interactive triangle construction and the arithmetic experiment 7 + 5
-          = 12.
+          The reader includes three initial axioms, two lemmas, an interactive
+          triangle construction and the arithmetic experiment 7 + 5 = 12.
         </p>
         <div class="overview-note claim-boundary">
           <strong class="boundary-label">CLAIM BOUNDARIES</strong>
@@ -919,7 +918,7 @@
             operators are our reconstruction, not the philosopher’s own
             formulas. <a href="#sources">Sources and links.</a>
           </p>
-          <p>Formalization in Lean 4 has not yet been carried out.</p>
+          <p>Lean 4 verifies <a href="#observation-refinement">Lemma L2</a>.</p>
         </div>
         <p>
           <strong
@@ -1049,6 +1048,70 @@
             proved within the adopted definitions; it is neither an independent
             proof of Kant’s philosophy nor machine-checked Lean code.
           </p>
+        </div>
+        <div class="panel" id="observation-refinement">
+          <h3>Lemma L2 · Refining an observation</h3>
+          <p>
+            Which differences between states can an interface reveal? Let
+            <code>I : S → O</code> map each state in the model to an
+            observation. States <code>x</code> and <code>y</code> are
+            indistinguishable through <code>I</code> when
+            <code>I(x) = I(y)</code>.
+          </p>
+          <div class="formula">I(x) = I(y) ⇒ g(I(x)) = g(I(y))</div>
+          <p>
+            Every deterministic post-processing function <code>g : O → R</code>
+            preserves this equality. Now add a second observation
+            <code>J : S → P</code> and retain both outputs.
+          </p>
+          <div class="formula">
+            (I(x), J(x)) = (I(y), J(y)) ⇔ I(x) = I(y) ∧ J(x) = J(y)
+          </div>
+          <p>
+            Equality of pairs gives equality of each component by projection.
+            Componentwise equality gives equality of the pairs. The joint
+            observation therefore preserves every distinction made by
+            <code>I</code> and separates any previously indistinguishable pair
+            for which <code>J(x) ≠ J(y)</code>.
+          </p>
+          <p>
+            <strong>Example.</strong> Let <code>I</code> report the parity of an
+            integer and <code>J</code> report its remainder modulo three. The
+            integers 2 and 4 are both even. Their joint observations are
+            <code>(0, 2)</code> and <code>(0, 1)</code>.
+          </p>
+          <aside class="claim-boundary">
+            <strong class="boundary-label">CLAIM BOUNDARY</strong>
+            <p>
+              The lemma concerns distinguishability relative to specified
+              observation maps. Here <code>S</code> is an abstract model of
+              states, and <code>J</code> denotes a second observation only in
+              this lemma. The connection to Kant is interpretive. The proof
+              leaves open which observations are available and whether they
+              jointly distinguish every state.
+            </p>
+          </aside>
+          <details>
+            <summary>Proof checked in Lean 4.36.0</summary>
+            <pre
+              style="overflow-x: auto"
+            ><code>theorem postprocessing_preserves_equality
+    {S O R : Type _} (I : S → O) (g : O → R) {x y : S}
+    (h : I x = I y) : g (I x) = g (I y) :=
+  congrArg g h
+
+theorem pair_refines_observation
+    {S O P : Type _} (I : S → O) (J : S → P) (x y : S) :
+    (I x, J x) = (I y, J y) ↔ I x = I y ∧ J x = J y := by
+  constructor
+  · intro h
+    exact ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩
+  · rintro ⟨hI, hJ⟩
+    rw [hI, hJ]
+
+#print axioms postprocessing_preserves_equality
+#print axioms pair_refines_observation</code></pre>
+          </details>
         </div>
       </section>
       <section id="geometry">
@@ -1180,8 +1243,9 @@
         <h3>Next stage</h3>
         <p>
           Formalize the structure of S and T without choosing a metric, then the
-          schematism of the categories and the unity of apperception. Next,
-          formulate verifiable theorems and transfer the minimal core to Lean 4.
+          schematism of the categories and the unity of apperception. Extend the
+          Lean 4 formalization to the typed model and its necessary-unity lemma
+          (L1).
         </p>
       </section>
       <section id="sources">
@@ -1217,8 +1281,8 @@
         <p class="muted claim-boundary">
           <strong class="boundary-label">CLAIM BOUNDARIES</strong>Status:
           research draft, not an academic critical edition or a completed formal
-          theory. All notation Mₖ, F, Σ, J, Iₖ,c, K1–K3 and L1 was introduced by
-          the authors of the reconstruction.
+          theory. The authors of the reconstruction introduced the model’s
+          notation, axioms K1–K3, and lemmas L1–L2.
         </p>
       </section>
     </main>
