@@ -27,3 +27,7 @@ At the owner’s request, the first screen now states the actual result: a non-m
 ## Zenodo–GitHub archival DOI
 
 GitHub releasev0.12.0 at28792b8af9db0ebdeb03856141bdd94b7e68a2be was automatically preserved by the enabled Zenodo integration. Version DOI: https://doi.org/10.5281/zenodo.24764728 ; all-version DOI: https://doi.org/10.5281/zenodo.24764727 . Public Software record, version0.12.0, creator AlekseySalkutsan withORCID0009-0006-8717-0492. The downloaded38,093,315-byte ZIP matches ZenodoMD5 and every one of114 tagged files bySHA256. Zenodo archive licenseCCBY4.0; original data attribution retained. DOI added to the first screen of both public reader entries. No tag/history rewritten; DOI registration does not certify the research or raise its claim ceiling.
+
+## Plain-language entrance / Понятное вступление
+
+At the owner’s request, the first screen now explains the experiment for a young reader: the connections were set in advance; software tried to identify them from recorded electrical oscillations. A two-swings-and-cord example is explicitly an analogy, not the experimental apparatus. It directly states that a general new physics of interfaces has not been discovered: the observed pattern concerns the selected estimator and is not shared uniformly by alternative methods. The complete former technical summary, including metrics, negative results, DOI and mapping limits, follows immediately below. No new experiments or findings. RU/EN preserved.

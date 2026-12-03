@@ -455,6 +455,27 @@
           font-size: 1.3rem;
         }
       }
+
+      .plain-summary {
+        margin-top: 20px;
+      }
+      .plain-summary h2 {
+        font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+        line-height: 1.3;
+        margin-top: 8px;
+      }
+      .hero .plain-summary p {
+        max-width: 930px;
+        line-height: 1.65;
+      }
+      .plain-summary .boundary {
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+      .plain-next {
+        display: inline-block;
+        font-size: 0.95rem;
+      }
     </style>
     <link
       rel="canonical"
@@ -505,96 +526,66 @@
         >
           В поисках физики интерфейса
         </h1>
-        <div class="hero-results" id="research-outcome">
+        <div class="plain-summary" id="plain-summary">
           <div
             class="tag"
-            data-ru="Что удалось обнаружить"
-            data-en="What we found"
+            data-ru="Сначала — простыми словами"
+            data-en="First, in plain words"
           >
-            Что удалось обнаружить
+            Сначала — простыми словами
           </div>
           <h2
             class=""
-            data-ru="Различимость связей меняется немонотонно."
-            data-en="Link distinguishability varies non-monotonically."
+            data-ru="Новую физику пока не открыли. Мы узнали больше о том, как замечать связь."
+            data-en="We have not discovered new physics yet. We learned more about detecting a connection."
           >
-            Различимость связей меняется немонотонно.
+            Новую физику пока не открыли. Мы узнали больше о том, как замечать
+            связь.
           </h2>
           <p
-            class="result-lead"
-            data-ru="На экспериментальных записях выбранная условная модель лучше отличала рёбра заданного графа от альтернатив при слабом и сильном сопряжении, чем при промежуточном. Этот профиль воспроизвёлся на новых конфигурациях R13/R14."
-            data-en="In the experimental recordings, the selected conditional model distinguished edges of the given graph from alternatives better at weak and strong coupling than at intermediate coupling. This profile replicated on new configurations R13/R14."
+            class=""
+            data-ru="Здесь «интерфейс» — связь, через которую устройства влияют друг на друга. Представь две качели, соединённые верёвочкой: качаешь одни — движение передаётся другим. Это только пример; мы изучали записи электрических колебаний."
+            data-en="Here, an “interface” is a connection through which devices affect one another. Imagine two swings joined by a cord: move one, and motion is passed to the other. That is just an example; we studied recordings of electrical oscillations."
           >
-            На экспериментальных записях выбранная условная модель лучше
-            отличала рёбра заданного графа от альтернатив при слабом и сильном
-            сопряжении, чем при промежуточном. Этот профиль воспроизвёлся на
-            новых конфигурациях R13/R14.
+            Здесь «интерфейс» — связь, через которую устройства влияют друг на
+            друга. Представь две качели, соединённые верёвочкой: качаешь одни —
+            движение передаётся другим. Это только пример; мы изучали записи
+            электрических колебаний.
           </p>
-          <div class="hero-findings">
-            <div class="hero-finding">
-              <strong>4/4</strong>
-              <p
-                class=""
-                data-ru="Основные сравнения на новых R13/R14 прошли заранее заданный критерий IPD-09."
-                data-en="Primary contrasts on new R13/R14 passed the prespecified IPD-09 criterion."
-              >
-                Основные сравнения на новых R13/R14 прошли заранее заданный
-                критерий IPD-09.
-              </p>
-            </div>
-            <div class="hero-finding is-limit">
-              <strong>39/48</strong>
-              <p
-                class=""
-                data-ru="Положительных сравнений по всем методам. Общий критерий устойчивости не выполнен: результат зависит от алгоритма и регуляризации."
-                data-en="Positive contrasts across all methods. Overall robustness failed: the result depends on the algorithm and regularization."
-              >
-                Положительных сравнений по всем методам. Общий критерий
-                устойчивости не выполнен: результат зависит от алгоритма и
-                регуляризации.
-              </p>
-            </div>
-            <div class="hero-finding">
-              <strong class="" data-ru="Открытый след" data-en="Open evidence"
-                >Открытый след</strong
-              >
-              <p
-                class=""
-                data-ru="Код, протоколы, архивы и отрицательные результаты сохранены. Повторный расчёт основной модели на 20 общих условиях совпал точно."
-                data-en="Code, protocols, archives and negative results are preserved. Recomputing the canonical model at 20 shared conditions reproduced the earlier values exactly."
-              >
-                Код, протоколы, архивы и отрицательные результаты сохранены.
-                Повторный расчёт основной модели на 20 общих условиях совпал
-                точно.
-              </p>
-            </div>
-          </div>
+          <p
+            class=""
+            data-ru="Соединения в опыте были заданы заранее. Программа смотрела на записи и пыталась отличить соединённые устройства от остальных."
+            data-en="The connections in the experiment were set in advance. A program examined the recordings and tried to distinguish connected devices from the others."
+          >
+            Соединения в опыте были заданы заранее. Программа смотрела на записи
+            и пыталась отличить соединённые устройства от остальных.
+          </p>
+          <p
+            class=""
+            data-ru="Что мы заметили: выбранная программа распознавала связи лучше при слабом и сильном влиянии устройств друг на друга, а при среднем — хуже. На новых схемах соединений это повторилось. Но другие способы анализа не всегда давали такой же результат."
+            data-en="What we noticed: the selected program identified connections better when the devices affected each other weakly or strongly, and worse in between. This happened again with new connection layouts. But other analysis methods did not always give the same result."
+          >
+            Что мы заметили: выбранная программа распознавала связи лучше при
+            слабом и сильном влиянии устройств друг на друга, а при среднем —
+            хуже. На новых схемах соединений это повторилось. Но другие способы
+            анализа не всегда давали такой же результат.
+          </p>
           <div
             class="boundary"
-            data-ru="Граница вывода: конфигурации одной установки, а не независимые физические платформы. Соответствие каналов узлам ещё не подтверждено. Причинный механизм, универсальный закон и прогноз возникновения связи не установлены."
-            data-en="Claim boundary: configurations of one apparatus, not independent physical platforms. Channel-to-node mapping is still unverified. A causal mechanism, universal law and prediction of interaction onset have not been established."
+            data-ru="Итак: мы нашли особенность распознавания уже известных связей. Новую общую «физику интерфейсов» пока не открыли и причину этой особенности ещё не установили."
+            data-en="So: we found a pattern in detecting connections that were already known. We have not yet discovered a general new “physics of interfaces” or established what causes this pattern."
           >
-            Граница вывода: конфигурации одной установки, а не независимые
-            физические платформы. Соответствие каналов узлам ещё не
-            подтверждено. Причинный механизм, универсальный закон и прогноз
-            возникновения связи не установлены.
+            Итак: мы нашли особенность распознавания уже известных связей. Новую
+            общую «физику интерфейсов» пока не открыли и причину этой
+            особенности ещё не установили.
           </div>
-          <div class="hero-evidence">
-            <a
-              href="https://doi.org/10.5281/zenodo.24764728"
-              data-ru="Архив и DOI · 10.5281/zenodo.24764728"
-              data-en="Archive and DOI · 10.5281/zenodo.24764728"
-              >Архив и DOI · 10.5281/zenodo.24764728</a
-            >
-            <a
-              href="#ipd09"
-              data-ru="Результаты IPD-09"
-              data-en="IPD-09 results"
-              >Результаты IPD-09</a
-            ><a href="#ipd08" data-ru="Спектр IPD-08" data-en="IPD-08 spectrum"
-              >Спектр IPD-08</a
-            >
-          </div>
+          <a
+            class="plain-next"
+            href="#research-outcome"
+            data-ru="Дальше — числа, методы и проверки"
+            data-en="Next: numbers, methods and checks"
+            >Дальше — числа, методы и проверки</a
+          >
         </div>
         <details class="hero-context">
           <summary
@@ -634,6 +625,94 @@
           </div>
         </details>
       </div>
+      <section class="hero-results" id="research-outcome">
+        <div
+          class="tag"
+          data-ru="Что удалось обнаружить"
+          data-en="What we found"
+        >
+          Что удалось обнаружить
+        </div>
+        <h2
+          class=""
+          data-ru="Различимость связей меняется немонотонно."
+          data-en="Link distinguishability varies non-monotonically."
+        >
+          Различимость связей меняется немонотонно.
+        </h2>
+        <p
+          class="result-lead"
+          data-ru="На экспериментальных записях выбранная условная модель лучше отличала рёбра заданного графа от альтернатив при слабом и сильном сопряжении, чем при промежуточном. Этот профиль воспроизвёлся на новых конфигурациях R13/R14."
+          data-en="In the experimental recordings, the selected conditional model distinguished edges of the given graph from alternatives better at weak and strong coupling than at intermediate coupling. This profile replicated on new configurations R13/R14."
+        >
+          На экспериментальных записях выбранная условная модель лучше отличала
+          рёбра заданного графа от альтернатив при слабом и сильном сопряжении,
+          чем при промежуточном. Этот профиль воспроизвёлся на новых
+          конфигурациях R13/R14.
+        </p>
+        <div class="hero-findings">
+          <div class="hero-finding">
+            <strong>4/4</strong>
+            <p
+              class=""
+              data-ru="Основные сравнения на новых R13/R14 прошли заранее заданный критерий IPD-09."
+              data-en="Primary contrasts on new R13/R14 passed the prespecified IPD-09 criterion."
+            >
+              Основные сравнения на новых R13/R14 прошли заранее заданный
+              критерий IPD-09.
+            </p>
+          </div>
+          <div class="hero-finding is-limit">
+            <strong>39/48</strong>
+            <p
+              class=""
+              data-ru="Положительных сравнений по всем методам. Общий критерий устойчивости не выполнен: результат зависит от алгоритма и регуляризации."
+              data-en="Positive contrasts across all methods. Overall robustness failed: the result depends on the algorithm and regularization."
+            >
+              Положительных сравнений по всем методам. Общий критерий
+              устойчивости не выполнен: результат зависит от алгоритма и
+              регуляризации.
+            </p>
+          </div>
+          <div class="hero-finding">
+            <strong class="" data-ru="Открытый след" data-en="Open evidence"
+              >Открытый след</strong
+            >
+            <p
+              class=""
+              data-ru="Код, протоколы, архивы и отрицательные результаты сохранены. Повторный расчёт основной модели на 20 общих условиях совпал точно."
+              data-en="Code, protocols, archives and negative results are preserved. Recomputing the canonical model at 20 shared conditions reproduced the earlier values exactly."
+            >
+              Код, протоколы, архивы и отрицательные результаты сохранены.
+              Повторный расчёт основной модели на 20 общих условиях совпал
+              точно.
+            </p>
+          </div>
+        </div>
+        <div
+          class="boundary"
+          data-ru="Граница вывода: конфигурации одной установки, а не независимые физические платформы. Соответствие каналов узлам ещё не подтверждено. Причинный механизм, универсальный закон и прогноз возникновения связи не установлены."
+          data-en="Claim boundary: configurations of one apparatus, not independent physical platforms. Channel-to-node mapping is still unverified. A causal mechanism, universal law and prediction of interaction onset have not been established."
+        >
+          Граница вывода: конфигурации одной установки, а не независимые
+          физические платформы. Соответствие каналов узлам ещё не подтверждено.
+          Причинный механизм, универсальный закон и прогноз возникновения связи
+          не установлены.
+        </div>
+        <div class="hero-evidence">
+          <a
+            href="https://doi.org/10.5281/zenodo.24764728"
+            data-ru="Архив и DOI · 10.5281/zenodo.24764728"
+            data-en="Archive and DOI · 10.5281/zenodo.24764728"
+            >Архив и DOI · 10.5281/zenodo.24764728</a
+          >
+          <a href="#ipd09" data-ru="Результаты IPD-09" data-en="IPD-09 results"
+            >Результаты IPD-09</a
+          ><a href="#ipd08" data-ru="Спектр IPD-08" data-en="IPD-08 spectrum"
+            >Спектр IPD-08</a
+          >
+        </div>
+      </section>
       <nav aria-label="Contents">
         <a href="#s1" data-ru="01 Детерминизм" data-en="01 Determinism"
           >01 Детерминизм</a
