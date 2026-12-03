@@ -519,7 +519,7 @@
     </header>
     <main>
       <div class="hero">
-        <div class="tag">Research reader / v0.12 · 2026-12-03</div>
+        <div class="tag">Research reader / v0.13 · 2026-12-03</div>
         <h1
           data-ru="В поисках физики интерфейса"
           data-en="In Search of the Physics of Interfaces"
@@ -623,6 +623,17 @@
           </div>
         </details>
       </div>
+      <p
+        class=""
+        data-ru="Новая проверка IPD-10: независимый пересчёт подтвердил результат. Изменения временных настроек не убрали провал при основной регуляризации; простая виртуальная сеть его не воспроизвела. Причина пока неизвестна."
+        data-en="New IPD-10 check: independent recomputation confirmed the result. Temporal changes did not remove the valley at the main regularization; the simple virtual network did not reproduce it. The cause remains unknown."
+      >
+        Новая проверка IPD-10: независимый пересчёт подтвердил результат.
+        Изменения временных настроек не убрали провал при основной
+        регуляризации; простая виртуальная сеть его не воспроизвела. Причина
+        пока неизвестна.
+      </p>
+      <p><a href="#ipd10">IPD-10: details / подробности</a></p>
       <section class="hero-results" id="research-outcome">
         <div
           class="tag"
@@ -782,6 +793,12 @@
           >19 Спектр наблюдаемости</a
         ><a href="#ipd09" data-ru="20 Обусловленность" data-en="20 Conditioning"
           >20 Обусловленность</a
+        >
+        <a
+          href="#ipd10"
+          data-ru="21 Почему возникает провал"
+          data-en="21 Why the valley"
+          >21 Почему возникает провал</a
         >
       </nav>
       <div class="grid">
@@ -5950,6 +5967,141 @@
           >
         </p>
       </section>
+      <section id="ipd10">
+        <div class="tag">21 / IPD-10 · diagnostic controls · v0.13</div>
+        <h2
+          class=""
+          data-ru="Почему появляется провал? Первые объяснения проверены"
+          data-en="Why the valley? First explanations tested"
+        >
+          Почему появляется провал? Первые объяснения проверены
+        </h2>
+        <p
+          class=""
+          data-ru="Мы пересчитали результат другим способом и изменили временные настройки. Провал сохранился. А простая виртуальная сеть с точно известными связями его не показала. Значит, проверенные настройки не объясняют всё; причину продолжаем искать."
+          data-en="We recomputed the result independently and changed temporal settings. The valley survived. A simple virtual network with known links did not show it. The tested settings do not explain everything; the cause remains open."
+        >
+          Мы пересчитали результат другим способом и изменили временные
+          настройки. Провал сохранился. А простая виртуальная сеть с точно
+          известными связями его не показала. Значит, проверенные настройки не
+          объясняют всё; причину продолжаем искать.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Check / Проверка</th>
+                <th>Result / Результат</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td
+                  class=""
+                  data-ru="Независимый пересчёт рангов и D"
+                  data-en="Independent ranks and D"
+                >
+                  Независимый пересчёт рангов и D
+                </td>
+                <td>96/96 agree</td>
+              </tr>
+              <tr>
+                <td
+                  class=""
+                  data-ru="Временные настройки, ridge .01: сети × варианты"
+                  data-en="Temporal settings, ridge .01: networks × settings"
+                >
+                  Временные настройки, ridge .01: сети × варианты
+                </td>
+                <td>24/24 valley</td>
+              </tr>
+              <tr>
+                <td
+                  class=""
+                  data-ru="Временные настройки, ridge 1e-6"
+                  data-en="Temporal settings, ridge 1e-6"
+                >
+                  Временные настройки, ridge 1e-6
+                </td>
+                <td>18/24 valley</td>
+              </tr>
+              <tr>
+                <td
+                  class=""
+                  data-ru="Виртуальная сеть: повторения × варианты"
+                  data-en="Virtual network: seeds × settings"
+                >
+                  Виртуальная сеть: повторения × варианты
+                </td>
+                <td>0/120 valley</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figure>
+          <img
+            src="ipd10-controls.svg"
+            alt="IPD-10: real temporal controls and a five-node virtual network"
+            style="width: 100%; height: auto"
+          />
+          <figcaption
+            class=""
+            data-ru="Слева — среднее четырёх настоящих конфигураций при ridge .01; справа — среднее 20 независимых модельных повторений. Шкалы сопряжения физически не сопоставлены. Все варианты сохранены, включая отрицательные."
+            data-en="Left: mean across four real configurations at ridge .01. Right: mean of 20 independent simulated repetitions. Coupling scales are not physically calibrated to each other. All variants, including negative outcomes, are retained."
+          >
+            Слева — среднее четырёх настоящих конфигураций при ridge .01; справа
+            — среднее 20 независимых модельных повторений. Шкалы сопряжения
+            физически не сопоставлены. Все варианты сохранены, включая
+            отрицательные.
+          </figcaption>
+        </figure>
+        <p
+          class=""
+          data-ru="Один численный флаг сохранён: R11/95/ridge 1e-6, разница ошибок прогноза 1.34×10⁻⁸; ранги и D не изменились. Временные проверки использовали одинаковые 5000 обучающих целей и общие проверочные моменты, без прореживания самой динамики. При увеличении шага обучающих строк меняется охват времени; нестационарность этим не исключена."
+          data-en="One numerical flag is retained: R11/95/ridge 1e-6, prediction-error difference 1.34×10⁻⁸; ranks and D were unchanged. Temporal controls used the same 5000 training targets and common test anchors, without resampling the dynamics. Wider training-row spacing changes time coverage; nonstationarity is not eliminated."
+        >
+          Один численный флаг сохранён: R11/95/ridge 1e-6, разница ошибок
+          прогноза 1.34×10⁻⁸; ранги и D не изменились. Временные проверки
+          использовали одинаковые 5000 обучающих целей и общие проверочные
+          моменты, без прореживания самой динамики. При увеличении шага
+          обучающих строк меняется охват времени; нестационарность этим не
+          исключена.
+        </p>
+        <div
+          class="boundary"
+          data-ru="Граница: это диагностика уже просмотренных R11–R14 одной установки. Соответствие каналов узлам не подтверждено. Простая линейная цепочка часто достигает D=1; отсутствие провала относится только к этой модели и сетке. Физическая причина и универсальный закон не установлены."
+          data-en="Boundary: diagnosis of already inspected R11–R14 from one apparatus. Channel-to-node mapping is unverified. The simple linear path often reaches D=1; absence of a valley applies only to this model and grid. A physical cause and universal law have not been established."
+        >
+          Граница: это диагностика уже просмотренных R11–R14 одной установки.
+          Соответствие каналов узлам не подтверждено. Простая линейная цепочка
+          часто достигает D=1; отсутствие провала относится только к этой модели
+          и сетке. Физическая причина и универсальный закон не установлены.
+        </div>
+        <p>
+          <a
+            href="https://github.com/kernelpanic888/interface-physics-lab/blob/main/experiments/IPD-10/PROTOCOL.md"
+            >IPD-10 protocol</a
+          >
+          ·
+          <a
+            href="https://github.com/kernelpanic888/interface-physics-lab/blob/main/experiments/IPD-10/RESULT.md"
+            >Full report / Полный отчёт</a
+          >
+          ·
+          <a
+            href="https://github.com/kernelpanic888/interface-physics-lab/tree/main/results/IPD-10-20261203"
+            >All results / Все результаты</a
+          >
+        </p>
+        <p
+          class=""
+          data-ru="DOI v0.12.0 относится к предыдущему архиву; IPD-10 опубликован отдельно в Git."
+          data-en="The v0.12.0 DOI covers the earlier archive; IPD-10 is published separately in Git."
+        >
+          DOI v0.12.0 относится к предыдущему архиву; IPD-10 опубликован
+          отдельно в Git.
+        </p>
+      </section>
       <section id="ipd09">
         <div class="tag">20 / IPD-09 · conditioning audit</div>
         <h2
@@ -6945,7 +7097,7 @@
         </p>
       </section>
       <footer>
-        Φ · TMI / IPD-01–09 · v0.12 ·
+        Φ · TMI / IPD-01–10 · v0.13 ·
         <span
           data-ru="исследовательский черновик · автономный HTML"
           data-en="research draft · standalone HTML"

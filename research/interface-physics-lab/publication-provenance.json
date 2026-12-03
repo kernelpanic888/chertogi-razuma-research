@@ -1,5 +1,5 @@
 {
-  "readerVersion": "0.12",
+  "readerVersion": "0.13",
   "experimentSourceCommit": "05651de1887d5a021153dd84adee450df5cc6dd0",
   "originalReader": "reader/index.html in interface-physics-lab",
   "publicationChanges": [
@@ -18,5 +18,14 @@
   "conceptDoi": "10.5281/zenodo.24764727",
   "archivedTag": "v0.12.0",
   "archivedCommit": "28792b8af9db0ebdeb03856141bdd94b7e68a2be",
-  "archiveVerification": "https://github.com/kernelpanic888/interface-physics-lab/blob/fd60c6a/release/zenodo-v0.12.0-verification.json"
+  "archiveVerification": "https://github.com/kernelpanic888/interface-physics-lab/blob/fd60c6a/release/zenodo-v0.12.0-verification.json",
+  "IPD10": {
+    "protocolCommit": "4876a87",
+    "resultsCommit": "02d6942",
+    "status": "diagnostic stage complete; physical cause open",
+    "auditComparisons": 96,
+    "temporalConditions": 432,
+    "toyConditions": 1320,
+    "doiCoverage": "v0.12.0 DOI does not include IPD-10"
+  }
 }

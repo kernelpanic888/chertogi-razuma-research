@@ -31,3 +31,11 @@ GitHub releasev0.12.0 at28792b8af9db0ebdeb03856141bdd94b7e68a2be was automatical
 ## Plain-language entrance / Понятное вступление
 
 At the owner’s request, the first screen now explains the experiment for a young reader: the connections were set in advance; software tried to identify them from recorded electrical oscillations. A two-swings-and-cord example is explicitly an analogy, not the experimental apparatus. It directly states that a general new physics of interfaces has not been discovered: the observed pattern concerns the selected estimator and is not shared uniformly by alternative methods. The complete former technical summary, including metrics, negative results, DOI and mapping limits, follows immediately below. No new experiments or findings. RU/EN preserved.
+
+## IPD-10 · диагностический этап / Diagnostic stage
+
+Независимый SVD/прямые остатки:96/96 рангов и D совпали, один малый MSE-флаг сохранён.432 временных условия:ridge.01 сохраняет провал24/24сеть-вариант;ridge1e-6—18/24.1320 модельных условий:ни одного провала в120seed-вариантах;линейная пятиузловая цепочка часто достигает D=1.Причина реальной установки и mapping остаются открытыми.Отрицательный модельный результат сохранён вместе с исходными траекториями.
+
+Independent SVD/direct residual audit:96/96 ranks and D agree, one small MSE flag retained.432 temporal conditions:ridge.01 valley survives24/24network-settings;ridge1e-6,18/24.1320 simulated conditions:no valley in120seed-settings;five-node linear path often reaches D=1. Physical cause and channel mapping remain open. Negative model outcome and raw trajectories retained.
+
+[IPD-10 protocol](https://github.com/kernelpanic888/interface-physics-lab/blob/4876a87/experiments/IPD-10/PROTOCOL.md) · [Results](https://github.com/kernelpanic888/interface-physics-lab/blob/02d6942/experiments/IPD-10/RESULT.md). Existing Zenodo DOI archives v0.12.0 only.
