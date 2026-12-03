@@ -23,3 +23,7 @@ IPD-08 canonical4/4, conditional-family16/16, all-method20/24 FAIL. IPD-09 newR1
 ## Editorial update / Редакционное обновление первого экрана
 
 At the owner’s request, the first screen now states the actual result: a non-monotonic graph-edge distinguishability profile for the selected conditional model; IPD-09 R13/R14 primary4/4, all-method39/48 and robustness FAIL. Open reproducibility evidence and the unresolved channel mapping appear together. The original question and philosophical epigraph remain in a collapsible context block. No new experiment or scientific claim was introduced. RU/EN preserved.
+
+## Zenodo–GitHub archival DOI
+
+GitHub releasev0.12.0 at28792b8af9db0ebdeb03856141bdd94b7e68a2be was automatically preserved by the enabled Zenodo integration. Version DOI: https://doi.org/10.5281/zenodo.24764728 ; all-version DOI: https://doi.org/10.5281/zenodo.24764727 . Public Software record, version0.12.0, creator AlekseySalkutsan withORCID0009-0006-8717-0492. The downloaded38,093,315-byte ZIP matches ZenodoMD5 and every one of114 tagged files bySHA256. Zenodo archive licenseCCBY4.0; original data attribution retained. DOI added to the first screen of both public reader entries. No tag/history rewritten; DOI registration does not certify the research or raise its claim ceiling.

@@ -13,5 +13,10 @@
     "generator": "built-in image generation",
     "purpose": "artistic illustration, not measured data",
     "prompt": "Panoramic dark emerald electronic oscillator laboratory; mint and gold circuit nodes, oscilloscope waveforms and a translucent spectral valley; quiet dark left area for live HTML title; subtle squared grid; no text, numbers, labels, logos or watermark."
-  }
+  },
+  "doi": "10.5281/zenodo.24764728",
+  "conceptDoi": "10.5281/zenodo.24764727",
+  "archivedTag": "v0.12.0",
+  "archivedCommit": "28792b8af9db0ebdeb03856141bdd94b7e68a2be",
+  "archiveVerification": "https://github.com/kernelpanic888/interface-physics-lab/blob/fd60c6a/release/zenodo-v0.12.0-verification.json"
 }
