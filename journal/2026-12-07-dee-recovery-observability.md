@@ -13,3 +13,6 @@ https://github.com/kernelpanic888/dee-recovery-observability/releases/tag/v0.1.0
 
 ## Return
 Absence of energy-norm decay is expected in the conservative closed reduction. Oscillatory heldout input exceeds the chosen basis cutoff. No helical evolution, metric evolution, experimental validation, new universal law or fundamental sensor impossibility established. PDF and reader contain12 contextual references. Next: agree recovery/reference state and test broader bases and observation windows on new conditions.
+
+
+Presentation correction v0.1.1: DOI24945715, readable PDF exponents, public English directory alias /en/, refreshed archive links and Russian footer. Numerical protocol and results unchanged. Original v0.1.0 archive remains immutable.
