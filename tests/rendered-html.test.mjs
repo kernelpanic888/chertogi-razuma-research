@@ -111,7 +111,7 @@ test("orders all homepage reader banners by their latest update", async () => {
     name: match[1],
     updated: match[0].match(/data-updated="(\d{4}-\d{2}-\d{2})"/)?.[1] ?? null,
   }));
-  assert.equal(banners.length, 33);
+  assert.equal(banners.length, 34);
   assert.ok(
     banners.every((banner) => banner.updated),
     "each reader banner has a chronology date",
@@ -121,13 +121,14 @@ test("orders all homepage reader banners by their latest update", async () => {
     dates,
     [...dates].sort((a, b) => b.localeCompare(a)),
   );
-  assert.equal(banners[0].name, "mathematical-blackboard");
-  assert.equal(banners[1].name, "planck-touch");
-  assert.equal(banners[2].name, "string-and-spiral");
-  assert.equal(banners[3].name, "metaphysics-first-distinction");
-  assert.equal(banners[4].name, "hodge-progress");
+  assert.equal(banners[0].name, "stability-without-return");
+  assert.equal(banners[1].name, "mathematical-blackboard");
+  assert.equal(banners[2].name, "planck-touch");
+  assert.equal(banners[3].name, "string-and-spiral");
+  assert.equal(banners[4].name, "metaphysics-first-distinction");
+  assert.equal(banners[5].name, "hodge-progress");
   assert.deepEqual(
-    banners.slice(22, 25).map((banner) => banner.name),
+    banners.slice(23, 26).map((banner) => banner.name),
     ["market", "invariant-transport-closure", "spinor"],
   );
   assert.deepEqual(
@@ -184,4 +185,21 @@ test("publishes ITC-01 as a canonical but individually voiced interactive chambe
   assert.equal(publicationRecord.status, "release-candidate");
   assert.equal(publicationRecord.doi, null);
   assert.equal(publicationRecord.releaseTag, null);
+});
+
+test("SWOR-01 reader routes serve bilingual HTML explicitly", async () => {
+  const [ru, en, ruRoute, enRoute] = await Promise.all([
+    readFile(new URL("../public/readers/stability-without-return/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/readers/stability-without-return/en/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../app/readers/stability-without-return/route.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/readers/stability-without-return/en/route.ts", import.meta.url), "utf8"),
+  ]);
+  assert.match(ru, /Устойчивость без возвращения/);
+  assert.match(en, /Stability Without Return/);
+  assert.match(ru, /id="experiment"/);
+  assert.match(en, /id="experiment"/);
+  assert.match(ruRoute, /export function GET/);
+  assert.match(enRoute, /export function GET/);
+  assert.match(ruRoute, /x-reader-release/);
+  assert.match(enRoute, /x-reader-release/);
 });
