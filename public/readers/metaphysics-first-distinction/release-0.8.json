@@ -3,13 +3,20 @@
   "date": "2026-12-09",
   "status": "working philosophical treatise",
   "live_reader": "https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/metaphysics-first-distinction/",
-  "sites_source_commit": "947728a1be5b28142bf2a69b6c989c0f8b9c8289",
-  "reader_sha256": "a0b571412b1d4a79c67f0638a00f60c762d0873c43953c7a5df2dd18bddc4b36",
+  "sites_source_commit": "dc62b914dc63b286d65eb9378f3cbf5f2d805ef0",
+  "reader_sha256": "d1e1cc3253234aa90bd244ba9914338a3e30576ff6ceb612983b312824bb572e",
   "live_source_match_excluding_hosting_injected_script": true,
   "unique_ids": true,
   "local_anchors": "PASS",
   "RU_EN_integrated_chapters": 5,
   "new_Lean_runs": false,
+  "authorship_clarification_RU_EN": true,
+  "zenodo_version": {
+    "record_id": 25012812,
+    "doi": "10.5281/zenodo.25012812",
+    "concept_doi": "10.5281/zenodo.24689283",
+    "state_at_packaging": "reserved; publication pending"
+  },
   "zenodo_checked": {
     "record_id": 24689284,
     "doi": "10.5281/zenodo.24689284",

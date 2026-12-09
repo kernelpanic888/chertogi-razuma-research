@@ -1,0 +1,26 @@
+{
+  "edition": "0.8",
+  "doi": "10.5281/zenodo.25012812",
+  "concept_doi": "10.5281/zenodo.24689283",
+  "zenodo_url": "https://zenodo.org/records/25012812",
+  "authorship_clarification_RU_EN": true,
+  "zenodo_file_checksums_match": true,
+  "previous_github_tag_commit": "639bb6dd4555e675a89559fe86f67de3767de12c",
+  "files": [
+    {
+      "name": "MP-CANON-01-v0.8-source-and-reader.zip",
+      "md5": "md5:0a1b0d718c9318807e2ad96d6000e7c0",
+      "sha256": "465c86489d403e6d7f6a1ff54af5cb0e7843e25ead1aa704edea33f6bc412d2f"
+    },
+    {
+      "name": "MP-CANON-01-v0.8-SHA256SUMS.txt",
+      "md5": "md5:7e0e560d713a15efa6f2c1fd45b05ff2",
+      "sha256": "9d47fc54371b856044295030137990456326c2c6a22995add5c28a8c75229863"
+    },
+    {
+      "name": "MP-CANON-01-v0.8-RU-EN.html",
+      "md5": "md5:428f58226f6d7cd2e81369f915883750",
+      "sha256": "2024dae10db18fa5e4b0b8c2eeb6f5e251bf21b325714e6cb9266a5abf57c3e6"
+    }
+  ]
+}
