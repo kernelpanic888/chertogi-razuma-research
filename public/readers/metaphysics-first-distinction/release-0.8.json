@@ -1,0 +1,22 @@
+{
+  "edition": "0.8",
+  "date": "2026-12-09",
+  "status": "working philosophical treatise",
+  "live_reader": "https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/metaphysics-first-distinction/",
+  "sites_source_commit": "947728a1be5b28142bf2a69b6c989c0f8b9c8289",
+  "reader_sha256": "a0b571412b1d4a79c67f0638a00f60c762d0873c43953c7a5df2dd18bddc4b36",
+  "live_source_match_excluding_hosting_injected_script": true,
+  "unique_ids": true,
+  "local_anchors": "PASS",
+  "RU_EN_integrated_chapters": 5,
+  "new_Lean_runs": false,
+  "zenodo_checked": {
+    "record_id": 24689284,
+    "doi": "10.5281/zenodo.24689284",
+    "archived_edition": "0.2",
+    "published": "2026-11-30",
+    "is_latest_at_check": true,
+    "updated_by_this_release": false
+  },
+  "limits": "Editorial synthesis; no proof of interface primacy, consciousness or universal physical law."
+}

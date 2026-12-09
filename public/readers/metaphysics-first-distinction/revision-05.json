@@ -1,0 +1,15 @@
+{
+  "edition": "0.5",
+  "date": "2026-11-30",
+  "sections": ["priority", "en-priority"],
+  "status": "author-requested philosophical addition; priority remains hypothesis",
+  "IF-0.2": "unchanged",
+  "source_extractions": "unchanged",
+  "Lean": "not rerun",
+  "sources": [
+    "https://classics.mit.edu/Aristotle/metaphysics.5.v.html",
+    "https://jonathanschaffer.org/grounds.pdf",
+    "https://doi.org/10.2307/2214160",
+    "https://www.researchgate.net/publication/259861636_Essence_and_Modality_The_Second_Philosophical_Perspectives_Lecture"
+  ]
+}

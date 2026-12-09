@@ -1,0 +1,39 @@
+{
+  "edition": "0.7",
+  "date": "2026-12-09",
+  "kind": "bilingual editorial synthesis",
+  "source_commit_before_edit": "4ca784b9997b41f55310560e031418fb7275d578",
+  "readers": [
+    {
+      "slug": "kant-interfaces",
+      "source_sha256": "da232f158edc32daffb83e6c4904e709bdd877adcd6d3958de11eccc441a18ad"
+    },
+    {
+      "slug": "interface-physics-lab",
+      "source_sha256": "685865960736c504f75493bd166bb6e98c141e7c2508d27b5bc13e0b899442ed"
+    },
+    {
+      "slug": "interface-principle",
+      "source_sha256": "7236792f7ade327af038dfdc5f1d084552ce6c9425c1a7779a0be90e4a42097c"
+    },
+    {
+      "slug": "dee-recovery-observability",
+      "source_sha256": "94adde471246007ac9b9bfe55508bf15012c79af1286b145b9c681463211a87c"
+    },
+    {
+      "slug": "planck-touch",
+      "source_sha256": "0d7afd4fec93f123fcb434cae4c1e9077092ee7182d254a0a19a480bda46bdd3"
+    },
+    {
+      "slug": "string-and-spiral",
+      "source_sha256": "6080a2ef8533dfde58fddf4ffd19b59e0c658923e567a1e481df33149cc7371a"
+    },
+    {
+      "slug": "mathematical-blackboard",
+      "source_sha256": "faec07cae5db043a673ea14f2f70bf6ce6b76a05307f6937a27d1ed78c700246"
+    }
+  ],
+  "new_proof_runs": false,
+  "original_source_extractions": "unchanged; historical 2026-11-30 snapshot",
+  "claim_boundary": "Editorial connections do not establish interface primacy, a universal physical law, consciousness or Einstein–matter stability."
+}

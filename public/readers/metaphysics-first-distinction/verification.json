@@ -1,6 +1,9 @@
 {
   "edition": "0.4",
-  "languages": ["ru", "en"],
+  "languages": [
+    "ru",
+    "en"
+  ],
   "chapters_per_language": 15,
   "IF02_original_RU_subtree": "identical",
   "new_proof_runs": false,
@@ -27,5 +30,26 @@
     "source_extractions": "unchanged",
     "runtime_JS": "unchanged",
     "new_lean_run": false
+  },
+  "revision_07_checks": {
+    "edition": "0.7",
+    "date": "2026-12-09",
+    "source": "current Sites source repository",
+    "new_readers_integrated": 7,
+    "new_lean_run": false,
+    "original_source_extractions": "unchanged",
+    "original_checks": "historical; not rerun by this revision",
+    "html_and_links": "PASS: unique anchors, RU/EN sections, all 14 local reader targets",
+    "build": "PASS",
+    "site_tests": "20/20 PASS: public discovery and static boundary",
+    "browser_qa": "RU chapter viewed; EN toggle switches chapter and hash; responsive viewport not tested"
+  },
+  "revision_08_checks": {
+    "edition": "0.8",
+    "chapters_per_language_integrated": 5,
+    "new_proof_runs": false,
+    "checks": "PASS: preserved source appendix and IF-0.2 RU/EN; anchors and integrated reader targets",
+    "browser_qa": "PASS: homepage first door opens treatise; integrated epistemology chapter inspected RU/EN",
+    "build": "PASS; 8 site tests PASS"
   }
 }

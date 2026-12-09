@@ -1,0 +1,26 @@
+{
+  "edition": "0.8",
+  "date": "2026-12-09",
+  "kind": "RU/EN integration into the main argument",
+  "base_commit": "5b8969685b497752bd7c9d594d82b5fd1f31b0e0",
+  "chapters": [
+    "b01",
+    "b02",
+    "knowledge",
+    "spacetime",
+    "method"
+  ],
+  "readers": [
+    "planck-touch",
+    "interface-physics-lab",
+    "dee-recovery-observability",
+    "kant-interfaces",
+    "interface-principle",
+    "mathematical-blackboard",
+    "string-and-spiral"
+  ],
+  "source_extractions": "preserved historical snapshot",
+  "canonical_IF02": "unchanged",
+  "new_proof_runs": false,
+  "claim_boundary": "Editorial connections and methodological analogies; no new physical or consciousness result."
+}
