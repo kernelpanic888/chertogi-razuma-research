@@ -54,6 +54,8 @@ Versioned research states are fixed in the formal home through the [reader relea
 - [2026-08-04 · CR-02 · When a hidden fork becomes evidence · EN](2026-08-04-cr-02-hidden-fork-evidence.md)
 - [2026-08-04 · CR-02 · Когда скрытая развилка становится доказательством · RU](2026-08-04-cr-02-hidden-fork-evidence-ru.md)
 
+- [2026-12-13 · WDR-01 · Where Does a Difference Reside? / Где хранится различие?](2026-12-13-where-difference-resides.md)
+
 ## Coordinates / Координаты
 
 - [Live research site / Живой исследовательский сайт](https://chertogi-razuma-research.kernelpanic888.chatgpt.site/)
