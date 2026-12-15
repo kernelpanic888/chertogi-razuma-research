@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Проблема чёрной коробки и тени пространств</title>
+  <meta name="description" content="Что можно узнать о собеседнике по ответам, а о галактике по её вращению? Два опыта, математическая модель и проверка на данных SPARC.">
+  <link rel="alternate" hreflang="ru" href="/readers/shadows-of-spaces/">
+  <link rel="alternate" hreflang="en" href="/readers/shadows-of-spaces/en/">
+  <style>
+    :root {
+      --paper: #041511; --ink: #e7f4ed; --mute: #accabe; --mint: #99f0cc;
+      --line: #31574b; --gold: #f2d189; --red: #f5827d; --panel: #09241e;
+      --serif: Georgia, "Times New Roman", serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font: clamp(1.02rem, .97rem + .24vw, 1.14rem)/1.66 system-ui, sans-serif;
+      overflow-wrap: break-word;
+    }
+    h1, h2, h3, p, figure, blockquote, ul, ol, dl, fieldset { margin: 0 }
+    h1, h2, h3, blockquote, .lead { font-family: var(--serif); font-weight: 400; text-wrap: balance }
+    h1 { font-size: clamp(2.42rem, 5.85vw, 4.65rem); line-height: 1.035; letter-spacing: -.038em }
+    h1 em { color: var(--mint); font-weight: 400 }
+    h2 { font-size: clamp(1.88rem, 4.2vw, 2.65rem); line-height: 1.13; color: var(--mint); letter-spacing: -.022em }
+    h3 { font-size: clamp(1.34rem, 3vw, 1.68rem); line-height: 1.23; color: #fff3d4 }
+    a, a:visited { color: #fff; text-decoration: underline; text-underline-offset: .21em; text-decoration-thickness: 1px }
+    a:hover, summary:hover { color: var(--gold) }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+    [id] { scroll-margin-block-start: 1.3rem }
+    ::selection { color: #051912; background: var(--mint) }
+    header {
+      border-bottom: 1px solid var(--line); background:
+        radial-gradient(ellipse at 82% 45%, #103e324d, transparent 56%),
+        linear-gradient(110deg, #041511, #06211c);
+    }
+    .cover { max-width: 1090px; margin: auto; padding: 2rem clamp(1.1rem, 5vw, 3.8rem) 0 }
+    .eyebrow, .num, .boundary b, .kicker {
+      font: 600 .76rem/1.5 var(--mono); letter-spacing: .095em; text-transform: uppercase; color: var(--gold);
+    }
+    .eyebrow { display: flex; align-items: center; justify-content: space-between; gap: .75rem }
+    .edition { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; align-items: center }
+    .edition span:last-child { color: var(--mute) }
+    .languages { display: flex; flex: none; border: 1px solid #477461; letter-spacing: .04em; font-size: .82rem }
+    .languages > * { min-width: 44px; min-height: 44px; display: grid; place-items: center }
+    .languages [aria-current] { color: var(--paper); background: var(--gold) }
+    .languages a { color: var(--mint); text-decoration: none }
+    .languages a:hover { background: var(--panel); text-decoration: underline }
+    @media print { .languages { display: none } }
+    .hero { display: grid; align-items: center; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 1rem; padding: clamp(1.65rem, 4vw, 3.3rem) 0 }
+    .hero svg { display: block; width: 100%; height: auto }
+    .lead { margin-top: 1.3rem; max-width: 36ch; font-size: clamp(1.21rem, 2.2vw, 1.55rem); line-height: 1.4; color: #c6e4d7 }
+    nav { padding: .95rem 0 1.1rem; border-top: 1px solid var(--line); display: flex; gap: .55rem 1.45rem; flex-wrap: wrap; font-size: .91rem }
+    nav a, nav a:visited { color: var(--mint); text-decoration-color: #487564 }
+    main, footer { width: min(100% - 2.5rem, 744px); margin-inline: auto }
+    main > section { margin-block: clamp(2.6rem, 6vw, 4.1rem) }
+    main > section + section { border-top: 1px solid var(--line); padding-top: clamp(2rem, 5vw, 3.3rem) }
+    section > * + *, details > * + *, .lab > * + * { margin-top: 1.05rem }
+    section > h3 { margin-top: 2rem }
+    .num + h2 { margin-top: .52rem }
+    .opening { font: 400 clamp(1.32rem,3vw,1.63rem)/1.46 var(--serif); color: #fff3d4 }
+    .lab, .boundary { padding: clamp(1rem, 3.7vw, 1.65rem); margin-block: 1.65rem }
+    .lab { background: linear-gradient(135deg,#0b2b23,var(--panel)); border: 1px solid #396855 }
+    .boundary { border: 1px solid #c96563; border-left: 4px solid var(--red); background: #261b1a; color: #f8eae3 }
+    .boundary b { color: #ffaaa3; display: block; margin-bottom: .48rem }
+    .note, figcaption, .sources, footer, details { font-size: .935em; color: var(--mute) }
+    .gold, output, .formula { color: var(--gold); font-variant-numeric: tabular-nums }
+    fieldset { border: 0; padding: 0; min-width: 0 }
+    legend { padding: 0 0 .75rem; font-weight: 600 }
+    .switches, .boxes, .channels { display: grid; gap: .58rem; grid-template-columns: 1fr 1fr }
+    .switches { grid-template-columns: repeat(4,1fr) }
+    .switches label { position: relative; cursor: pointer }
+    .switches input { position: absolute; width: 1px; height: 1px; opacity: 0 }
+    .switches span, select {
+      background: #051c16; color: var(--ink); border: 1px solid #537d6d; border-radius: 3px;
+      padding: .63rem .55rem; font: inherit; font-size: .92em; min-height: 44px;
+    }
+    .switches span { display: grid; place-items: center; text-align: center; height: 100% }
+    .switches input:checked + span { background: var(--mint); color: #031f17; border-color: var(--mint); font-weight: 650 }
+    .switches input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 3px }
+    .switches label:hover span { border-color: var(--gold) }
+    .box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem .9rem;
+      padding: 1.1rem .5rem; border: 1px solid var(--line); background: #04130f;
+      font: .9rem/1.4 var(--mono); color: var(--mute);
+    }
+    .box strong { font-weight: 500; color: #f9f4e3 }
+    .lamp { width: 1rem; height: 1rem; border-radius: 50%; border: 1px solid #88998f; background: #24352e }
+    .lit .lamp { background: #ffe4a3; border-color: #fff6cf; box-shadow: 0 0 7px #ffe2a6, 0 0 20px #ffcb5388 }
+    .lit strong { color: var(--gold) }
+    .control, .label-line, footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem }
+    label, input, select, summary { cursor: pointer }
+    input, progress { accent-color: var(--gold) }
+    input[type=checkbox] { width: 1.15rem; height: 1.15rem; margin: 0 .5rem 0 0; vertical-align: -.16em }
+    .check { display: block; padding-block: .32rem }
+    input[type=range], progress { display: block; width: 100%; margin: 0; min-height: 1.2rem }
+    input[type=range] { height: 2.25rem }
+    .lab output { display: block }
+    .lab .value { font: 500 1.46rem var(--serif) }
+    .trace { display: grid; grid-template-columns: 1fr auto 1fr; gap: .75rem; align-items: center }
+    .trace div, .channels div { padding: .85rem; background: #061c17; border: 1px solid var(--line) }
+    .trace span, .channels span { color: var(--mute); display: block; font-size: .87em }
+    .trace strong, .channels strong { font: 400 1.55rem/1.4 var(--serif); color: var(--mint) }
+    .trace strong { font-size: 2rem }
+    .layers { color: var(--gold); font: 400 clamp(1.35rem, 3.6vw, 1.95rem)/1.35 var(--serif); text-align: center }
+    details { border-block: 1px solid var(--line); padding: .95rem 0 }
+    details summary { color: var(--mint); font-weight: 550 }
+    details[open] { padding-bottom: 1.35rem }
+    code { font: .89em/1.6 var(--mono); overflow-wrap: anywhere }
+    .plot { margin: 1.5rem 0; font-variant-numeric: tabular-nums }
+    .plot .kicker { color: var(--mute) }
+    .chart { margin: 1rem .3rem 0 2.35rem; position: relative; height: clamp(180px, 30vw, 255px) }
+    .chart svg { width: 100%; height: 100%; display: block; overflow: visible }
+    .chart path, .chart line, .chart polyline { vector-effect: non-scaling-stroke }
+    .y-ticks, .x-ticks { font: .81rem/1 var(--mono); color: var(--mute); display: flex }
+    .y-ticks { position: absolute; inset: -.405rem calc(100% + .55rem) -.405rem auto; flex-direction: column; justify-content: space-between; text-align: right }
+    .x-ticks { justify-content: space-between; margin: .55rem 0 0 2.1rem }
+    .x-label { font-size: .85rem; color: var(--mute); text-align: right; margin-top: .45rem }
+    .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-top: .8rem; font-size: .91rem }
+    .legend span::before { content: ''; display: inline-block; vertical-align: .22em; width: 1.75rem; margin-right: .5rem; border-top: 2px solid var(--mint) }
+    .legend span + span::before { border-top: 2px dashed var(--gold) }
+    figcaption { margin-top: .8rem }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .94em }
+    caption { text-align: left; font-size: .92em; color: var(--mute); padding-bottom: .65rem }
+    th, td { padding: .65rem .5rem; text-align: right; border-bottom: 1px solid var(--line) }
+    th { font-weight: 550 }
+    th:first-child { text-align: left; padding-left: 0 }
+    thead { color: var(--mint); background: var(--panel) }
+    thead th:first-child { padding-left: .5rem }
+    blockquote { color: #fff2d6; font-size: clamp(1.45rem,3.8vw,2rem); line-height: 1.34; margin-block: 1.75rem }
+    .sources { padding-left: 1.5rem }
+    .sources li { padding-left: .3rem; margin-bottom: 1rem }
+    .sources li::marker { color: var(--gold); font: .84em var(--mono) }
+    .sources li:target { background: var(--panel); outline: .45rem solid var(--panel) }
+    .back { font-size: .85rem; margin-left: .45rem; white-space: nowrap }
+    footer { border-top: 1px solid var(--line); padding: 1.65rem 0 3rem; font-size: .9rem }
+    footer p { max-width: 62ch }
+    @media (max-width: 720px) {
+      .cover { padding-top: 1.25rem }
+      .hero { display: block; position: relative }
+      .hero svg { display: none }
+      .eyebrow { font-size: .69rem }
+      .switches { grid-template-columns: 1fr 1fr }
+      .box { flex-direction: column; gap: .52rem; font-size: .84rem }
+      .trace, .channels { gap: .45rem }
+      .trace div, .channels div { padding: .65rem }
+      .channels strong { font-size: 1.3rem }
+      nav { gap: .65rem 1.1rem }
+      .lab, .boundary { margin-inline: -.32rem }
+      .sources { padding-left: 1.2rem }
+    }
+    @media (max-width: 360px) {
+      main, footer { width: calc(100% - 2rem) }
+      .channels { grid-template-columns: 1fr }
+      th, td { padding-inline: .25rem }
+    }
+    @media print {
+      body, header, .lab, .boundary, .box, .trace div, .channels div, thead { background: white }
+      * { color: #111 !important }
+      .boundary { border-color: #ad3131 }
+      nav, .hero svg, .back, footer a { display: none }
+      .hero { display: block }
+      .chart, .boundary, table, .lab, h2, h3 { break-inside: avoid }
+      h2, h3 { break-after: avoid }
+      .chart polyline { stroke: #222 }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="cover">
+      <div class="eyebrow">
+        <div class="edition"><a href="/#shadows-of-spaces-entry">Чертоги первого различия</a><span>Исследовательский ридер</span></div>
+        <div class="languages" role="group" aria-label="Язык ридера">
+          <span lang="ru" aria-current="page" aria-label="Русский">RU</span>
+          <a lang="en" hreflang="en" aria-label="English" href="/readers/shadows-of-spaces/en/">EN</a>
+        </div>
+      </div>
+      <div class="hero">
+        <div>
+          <h1>Проблема чёрной коробки <em>и тени пространств</em></h1>
+            <p class="lead">Что мы знаем о собеседнике, если видим только его ответы?</p>
+        </div>
+        <svg viewBox="0 0 320 268" aria-hidden="true">
+          <defs>
+            <radialGradient id="halo">
+              <stop stop-color="#f8d689" stop-opacity=".48"/><stop offset="1" stop-color="#f8d689" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="face" x2="1" y2="1">
+              <stop stop-color="#17483b"/><stop offset="1" stop-color="#041814"/>
+            </linearGradient>
+            <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+              <path d="M21 0H0V21" fill="none" stroke="#77c2a4" stroke-opacity=".14"/>
+            </pattern>
+          </defs>
+          <path fill="url(#grid)" d="M0 0H320V268H0z"/>
+          <g fill="none" stroke="#649b89" stroke-width=".85">
+            <ellipse cx="166" cy="210" rx="128" ry="33" stroke-opacity=".52"/>
+            <ellipse cx="166" cy="210" rx="99" ry="25" stroke-opacity=".62"/>
+            <ellipse cx="166" cy="210" rx="66" ry="16"/>
+            <path d="M92 151V210M168 180V241M244 151V210M168 21V236" stroke-dasharray="3 5"/>
+          </g>
+          <g stroke="#91dac0" stroke-linejoin="round" stroke-width="1.1">
+            <path fill="#123d32" d="M92 71L168 42 244 71 168 100Z"/>
+            <path fill="#020c0a" d="M92 71L168 100V180L92 151Z"/>
+            <path fill="url(#face)" d="M244 71L168 100V180L244 151Z"/>
+          </g>
+          <g stroke="#83e5c4" fill="none" stroke-width="1.3">
+            <path d="M10 80H42L92 100M12 142H52L92 124"/>
+            <circle cx="10" cy="80" r="4"/><circle cx="12" cy="142" r="4"/>
+          </g>
+          <g stroke="#f4d293" fill="none">
+            <path d="M208 125L270 101H307M208 125V206" stroke-dasharray="3 4"/>
+            <path d="M208 125L270 101H307"/>
+            <ellipse cx="208" cy="206" rx="17" ry="5"/>
+          </g>
+          <circle cx="208" cy="125" r="34" fill="url(#halo)"/>
+          <circle cx="208" cy="125" r="5" fill="#ffe3a3"/>
+          <circle cx="307" cy="101" r="3" fill="#ffe3a3"/>
+        </svg>
+      </div>
+      <nav aria-label="Содержание">
+        <a href="#black-box-title">Чёрная коробка</a>
+        <a href="#history-title">Две истории</a>
+        <a href="#lab-title">Слои</a>
+        <a href="#galaxies">Галактики</a>
+        <a href="#conversation">Человек и ИИ</a>
+        <a href="#sources">Источники</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="black-box-title">
+      <p class="opening">«Ты здесь?» — спрашиваю я Димона или Серёгу. Те же два слова я пишу нейросети.</p>
+      <p><strong>В какой момент я решил, что по ту сторону есть кто-то?</strong></p>
+      <p>Когда получил ответ?<br>Или ещё тогда, когда задал вопрос?</p>
+      <p>Обращаясь к человеку, я заранее признаю в нём живого собеседника. Обращаясь к нейросети, я ставлю это под сомнение.</p>
+      <p>Откуда взялось это различие, если ни один из них ещё не успел мне ответить?</p>
+      <blockquote>Возможно, первое различие возникает в самом наблюдателе ещё до того, как наблюдаемый успевает себя проявить.</blockquote>
+      <p class="num">01 · Опыт</p>
+      <h2 id="black-box-title">Что внутри чёрной коробки?</h2>
+      <p>Попробуем для начала разобраться, что можно узнать по одним только ответам. Для этого хватит двух кнопок и лампочки.</p>
+      <p>У тебя две закрытые коробки. На каждой по две кнопки и лампочка. Нажимаешь А — обе лампочки горят. Отпускаешь А, нажимаешь Б — опять горят. Значит ли это, что внутри одинаковые схемы?</p>
+      <figure class="lab" aria-labelledby="buttons-title">
+        <fieldset>
+          <legend id="buttons-title">Нажми одни и те же кнопки на обеих коробках</legend>
+          <div class="switches">
+            <label><input type="radio" name="keys" value="0"><span>Ни одной</span></label>
+            <label><input type="radio" name="keys" value="1" checked><span>Только А</span></label>
+            <label><input type="radio" name="keys" value="2"><span>Только Б</span></label>
+            <label><input type="radio" name="keys" value="3"><span>Обе сразу</span></label>
+          </div>
+        </fieldset>
+        <div class="boxes">
+          <div class="box lit" id="box-1">Коробка 1<i class="lamp" aria-hidden="true"></i><strong>Горит</strong></div>
+          <div class="box lit" id="box-2">Коробка 2<i class="lamp" aria-hidden="true"></i><strong>Горит</strong></div>
+        </div>
+        <output id="bulb-report" aria-live="polite">Обе лампочки горят. Что будет, если нажать обе кнопки сразу?</output>
+        <details>
+          <summary>Как устроен опыт</summary>
+          <p>В первой коробке лампочка горит, если нажата хотя бы одна кнопка. Во второй — если нажата ровно одна. Из четырёх вариантов только один позволяет различить эти два правила.</p>
+          <p>Даже зная все четыре ответа, мы можем лишь описать поведение коробок в этом опыте. Одно и то же правило можно реализовать разными схемами.</p>
+        </details>
+      </figure>
+      <p>Так работает метод <a href="#ashby">«чёрного ящика» Уильяма Росса Эшби</a>. Пока мы не видим внутреннего устройства, мы меняем условия и записываем отклик. Кнопки здесь служат входом, а свет лампы — выходом. В разговоре их место занимают вопрос и ответ.</p>
+      <p>В этом ридере мы называем <strong>тенью</strong> ту часть происходящего, которая доступна наблюдателю. Иногда достаточно задать другой вопрос. Иногда нужно успеть посмотреть раньше.</p>
+    </section>
+
+    <section aria-labelledby="history-title">
+      <p class="num">02 · Время наблюдения</p>
+      <h2 id="history-title">Одна тень, две истории</h2>
+      <p>Представь пустой мерный стакан. В него дважды налили воду. Один раз — половину стакана, другой — четверть. Когда ты подошёл, стакан был заполнен на три четверти. Что налили первым?</p>
+      <div class="lab">
+        <div class="control">
+          <label for="trace">Порядок наливания</label>
+          <select id="trace">
+            <option value="forward">Сначала ½, потом ¼</option>
+            <option value="reverse">Сначала ¼, потом ½</option>
+          </select>
+        </div>
+        <div class="trace" aria-hidden="true">
+          <div><span>После первого раза</span><strong id="first-reading">?</strong></div>
+          <span class="gold">→</span>
+          <div><span>После второго раза</span><strong>¾</strong></div>
+        </div>
+        <label class="check" for="observe-first"><input id="observe-first" type="checkbox">Записать уровень после первого раза</label>
+        <output id="trace-result" aria-live="polite">Итог в обоих случаях равен ¾. Попробуй поменять порядок.</output>
+      </div>
+      <p>Если первая отметка была ¼, во второй раз долили ¾ − ¼ = ½. Измерить конечный уровень ещё точнее нам бы не помогло. Нужна была отметка <em>в другой момент</em>.</p>
+      <h3 id="relic-title">Что сохраняется на границе</h3>
+      <p>Уровень воды, который мы застали, — пример сохранившегося следа. В ридере <a href="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/activation-relic-shadow-boundary/">«Реликт активации»</a> мы спрашиваем, что может остаться доступным, когда сам источник события скрыт.</p>
+      <p>Теперь представь, что на стенке стакана кто-то оставил первую отметку. Можно ли ей доверять? В <a href="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/memory-of-a-boundary/">«Памяти границы»</a> возникает следующий вопрос. Как записать, что произошло и в каком порядке, а затем проверить эту запись?</p>
+      <aside class="boundary">
+        <b>Граница доказательства</b>
+        По двум точным показаниям мы восстановили объёмы и их порядок. Кто наливал воду и кто поставил отметку, из этих чисел узнать нельзя.
+      </aside>
+    </section>
+
+    <section aria-labelledby="lab-title">
+      <p class="num">03 · Модель</p>
+      <h2 id="lab-title">А если тень отбрасывают бесконечно многие пространства?</h2>
+      <p>Перенесём вопрос из кухни в космос. Представим, что за пределами доступного нам пространства есть другие. Назовём их слоями и пронумеруем. За каждым слоем с номером <i>n</i> есть следующий, <i>n</i> + 1.</p>
+      <p>Допустим, от этих слоёв к нам не приходит свет, но каждый немного меняет движение вещества в нашем пространстве. Это изменение мы и назовём <strong>гравитационной тенью</strong>. Какой величины она может быть, если слоёв бесконечно много?</p>
+      <p>Пусть первый слой даёт половину условной единицы, второй — четверть, а каждый следующий — половину предыдущего вклада. С каждым шагом мы закрываем половину оставшегося промежутка до единицы.</p>
+      <div class="lab">
+        <p class="layers" aria-label="Одна вторая плюс одна четвёртая плюс одна восьмая плюс одна шестнадцатая и так далее">½ + ¼ + ⅛ + ¹⁄₁₆ + …</p>
+        <div class="channels">
+          <div><span>Свет от слоя <i>n</i></span><strong>ℓ<sub>n</sub> = 0</strong></div>
+          <div><span>Вклад в тень</span><strong>g<sub>n</sub> = 2<sup>−n</sup></strong></div>
+        </div>
+        <div class="label-line">
+          <label for="layers">Сколько слоёв учесть?</label>
+          <output class="value" id="n" for="layers">5</output>
+        </div>
+        <input id="layers" type="range" min="1" max="20" value="5">
+        <progress id="accumulated" max="1" value=".96875" aria-label="Учтённая доля полной суммы"></progress>
+        <output id="readout" for="layers" aria-live="polite">Учтено 96,875 %. Осталось 3,125 %.</output>
+      </div>
+      <p>После пяти слоёв осталось 1/32. После десяти — всего 1/1024, или около 0,098 %. Если нам достаточно точности в одну тысячную, на десятом слое можно остановиться. Такой остаток математики называют <a href="#series">хвостом ряда</a>.</p>
+      <h3>Сколько источников за стенкой коробки?</h3>
+      <p>Допустим, прибор показывает ровно единицу. В одной коробке её даёт один источник. В другой складываются все наши половинки, четверти, восьмые и так далее. Обе коробки дадут одно и то же показание. Даже идеальный прибор, если он измеряет только сумму, не скажет нам, сколько внутри источников.</p>
+      <details>
+        <summary>Формулы и проверка в Lean 4</summary>
+        <p>Число учтённых слоёв обозначим <i>N</i>. Сумма первых <i>N</i> вкладов равна <span class="formula">S<sub>N</sub> = 1 − 2<sup>−N</sup></span>. Сумма всех последующих равна <span class="formula">2<sup>−N</sup></span>. При <i>N</i> = 10 остаток составляет ровно 0,09765625 % от предела.</p>
+        <p>Lean 4 — программа для проверки математических доказательств. В библиотеке TLFL модуль <code>TMI.SpaceShadows</code> проверяет арифметику суммы и остатка, в том числе порог в одну тысячную.</p>
+        <p>Ещё два модуля относятся к опыту со стаканом. <code>TMI.SpaceShadowHistory</code> показывает, почему по одной сумме нельзя восстановить порядок во всех случаях. <code>TMI.SpaceShadowObservation</code> восстанавливает пару вкладов по первому показанию и итогу. В обоих случаях вклады — целые неотрицательные числа в общей единице измерения. В нашем опыте за единицу можно взять четверть стакана.</p>
+        <p><a href="/readers/shadows-of-spaces/proof.txt">Паспорт проверки TLFL</a> содержит имена файлов, контрольные суммы и перечень допущений.</p>
+      </details>
+      <aside class="boundary">
+        <b>Граница модели</b>
+        Мы сами выбрали правило «каждый раз вдвое меньше». Оно объясняет, почему сумма конечна. Существование других пространств остаётся гипотезой. Хвост ряда показывает, сколько мы пропустили в расчёте. Называть этот остаток тёмной материей оснований нет.
+      </aside>
+    </section>
+
+    <section aria-labelledby="galaxies">
+      <p class="num">04 · Проверка наблюдениями</p>
+      <h2 id="galaxies">Как быстро вращается галактика?</h2>
+      <p>Астрономы измеряют, как быстро звёзды и газ движутся вокруг центра галактики на разных расстояниях от него. Если нанести эти скорости на график, получится <strong>кривая вращения</strong>. Во многих галактиках на окраинах вещество движется быстрее, чем ожидается по видимым звёздам и газу. Это одно из <a href="#nasa">свидетельств в пользу тёмной материи</a>.</p>
+      <p>Может ли наша «тень» описать такое движение? Сумма долей даёт единицу, но единицу <em>чего</em>? Чтобы получить скорость в километрах в секунду, нужно решить, как вклад слоёв связан с притяжением обычного вещества. Мы попробовали два правила.</p>
+      <p>Для сравнения взяли опубликованные <a href="#sparc">измерения из каталога SPARC</a>. До просмотра строк зафиксировали условия. Если прогноз отличается от измерения не больше чем на две указанные в таблице погрешности, засчитываем попадание. Для успеха требуем хотя бы 80 % попаданий в каждой проверяемой галактике.</p>
+      <h3 id="p1">Первое правило. Удвоим притяжение</h3>
+      <p>Пусть все слои вместе добавляют столько же ускорения, сколько дают звёзды и газ. Тогда ускорение удваивается, а скорость кругового движения возрастает примерно в 1,41 раза. Проверим это на спиральной галактике NGC 3198.</p>
+      <figure class="plot" aria-labelledby="plot-title">
+        <p class="kicker" id="plot-title">NGC 3198 · Скорость, км/с</p>
+        <div class="chart">
+          <div class="y-ticks" aria-hidden="true"><span>180</span><span>120</span><span>60</span><span>0</span></div>
+          <svg viewBox="0 0 450 180" preserveAspectRatio="none" role="img" aria-labelledby="curve-title curve-desc">
+            <title id="curve-title">Наблюдаемая скорость и прогноз первого правила</title>
+            <desc id="curve-desc">На расстоянии около шести килопарсек кривые почти совпадают. Дальше наблюдаемая скорость остаётся около 150 километров в секунду, а прогноз снижается примерно до 92.</desc>
+            <path d="M0 0H450M0 60H450M0 120H450M0 180H450M0 0V180M150 0V180M300 0V180M450 0V180" fill="none" stroke="#31574b" stroke-width="1"/>
+            <polyline fill="none" stroke="#99f0cc" stroke-width="2.6" stroke-linejoin="round" points="3.2,155.60 6.4,136.70 9.6,134.50 12.8,121.50 16.1,111.20 19.3,103.10 22.4,98.00 25.7,93.10 28.9,82.40 32.1,80.00 35.4,73.00 38.5,67.00 41.7,63.00 45.0,61.00 48.2,53.00 51.5,48.00 54.6,46.00 57.8,43.00 61.0,40.00 64.3,38.00 67.4,36.00 70.6,34.00 80.4,33.00 90.4,32.00 100.4,28.00 110.4,25.00 120.5,24.00 140.5,23.00 160.7,27.00 181.3,27.00 200.5,26.00 221.2,27.00 240.3,30.00 261.0,31.00 281.6,32.00 300.8,34.00 321.4,33.00 340.6,32.00 361.2,32.00 381.9,31.00 401.0,30.00 421.7,30.00 440.8,31.00"/>
+            <polyline fill="none" stroke="#f2d189" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" points="3.2,116.72 6.4,106.34 9.6,101.02 12.8,97.30 16.1,95.78 19.3,96.83 22.4,92.96 25.7,91.10 28.9,91.04 32.1,86.20 35.4,78.78 38.5,71.47 41.7,64.47 45.0,59.41 48.2,54.41 51.5,50.32 54.6,46.47 57.8,43.04 61.0,39.95 64.3,37.36 67.4,36.71 70.6,37.89 80.4,42.35 90.4,46.18 100.4,47.59 110.4,47.67 120.5,47.97 140.5,52.21 160.7,60.14 181.3,65.66 200.5,68.35 221.2,71.69 240.3,74.82 261.0,76.78 281.6,78.14 300.8,80.56 321.4,83.36 340.6,84.90 361.2,85.54 381.9,86.16 401.0,86.66 421.7,86.35 440.8,88.48"/>
+          </svg>
+        </div>
+        <div class="x-ticks" aria-hidden="true"><span>0</span><span>15</span><span>30</span><span>45</span></div>
+        <p class="x-label">Расстояние от центра, кпк</p>
+        <div class="legend"><span>Наблюдения SPARC</span><span>Прогноз P1</span></div>
+        <figcaption>Линии соединяют 43 точки. Килопарсек (кпк) — единица расстояния. Для наглядности погрешности на графике опущены, при подсчёте попаданий мы их учитываем.</figcaption>
+      </figure>
+      <p>Если бы мы посмотрели только на скорость вблизи 6 кпк, первое правило выглядело бы убедительно. Но дальше прогноз уходит вниз. В самой далёкой точке, на расстоянии 44,08 кпк, расчёт даёт <strong>91,5 км/с</strong>, а наблюдение — <strong>149 ± 3 км/с</strong>. Здесь мы промахнулись на 57,5 км/с при допуске всего 6 км/с.</p>
+      <p>По всей галактике получилось <strong>18 попаданий из 43 (41,9 %)</strong>. Для прохождения проверки требовалось хотя бы 35.</p>
+      <h3 id="p2">Второе правило. Пусть тень слабеет медленнее</h3>
+      <p>А что, если на окраине галактики притяжение обычного вещества убывает быстрее, чем добавка от слоёв? Например, при удвоении расстояния притяжение ослабевает вчетверо, а добавка — только вдвое. Тогда на больших расстояниях скорость может оставаться почти постоянной.</p>
+      <p>Для новой проверки взяли четыре другие галактики. На каждой посчитали оба прогноза по одним и тем же измерениям.</p>
+      <table>
+        <caption>Сколько точек попало в допуск</caption>
+        <thead><tr><th scope="col">Галактика</th><th scope="col">Правило 1</th><th scope="col">Правило 2</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">CamB</th><td>3 из 9</td><td>0 из 9</td></tr>
+          <tr><th scope="row">D512-2</th><td>0 из 4</td><td>3 из 4</td></tr>
+          <tr><th scope="row">D564-8</th><td>1 из 6</td><td>0 из 6</td></tr>
+          <tr><th scope="row">D631-7</th><td>2 из 16</td><td>6 из 16</td></tr>
+        </tbody>
+      </table>
+      <p>В двух галактиках второе правило дало больше попаданий, в двух — меньше. Лучший результат составил 3 из 4, то есть 75 %. Даже здесь до порога не хватило одного попадания.</p>
+      <details>
+        <summary>Как повторить расчёт P1 и P2</summary>
+        <p>В архиве <a href="https://astroweb.case.edu/SPARC/Rotmod_LTG.zip">SPARC Rotmod (ZIP)</a> для P1 взяты все строки файла NGC3198_rotmod.dat. Для сравнения с P2 мы исключили этот файл, отсортировали имена остальных файлов <code>*_rotmod.dat</code> в порядке ASCII и взяли первые четыре.</p>
+        <p>Обозначим через <i>g</i> ускорение от обычного вещества, через <i>r</i> — расстояние от центра. Для кругового движения квадрат скорости равен ускорению, умноженному на радиус. Величины приводим к единицам СИ. Один килопарсек равен примерно 3,086 × 10<sup>19</sup> м.</p>
+        <p>Для газа, звёздного диска и центрального утолщения галактики берём скорости из таблицы с учётом знака. Пусть <i>f</i>(<i>v</i>) = <i>v</i> · |<i>v</i>|. Тогда <span class="formula">gr = f(V<sub>gas</sub>) + 0,5 f(V<sub>disk</sub>) + 0,7 f(V<sub>bul</sub>)</span>. Коэффициенты 0,5 и 0,7 задают отношение массы к светимости для двух звёздных компонентов.</p>
+        <p><strong>P1.</strong> Слой <i>n</i> добавляет <span class="formula">2<sup>−n</sup>g</span>. Суммарное ускорение с учётом обычного вещества равно <span class="formula">2g</span>.</p>
+        <p><strong>P2.</strong> Слой <i>n</i> добавляет <span class="formula">2<sup>−n</sup>√(a₀g)</span>. Суммарное ускорение равно <span class="formula">g + √(a₀g)</span>, где <span class="formula">a₀ = 1,2 × 10<sup>−10</sup> м/с²</span>. При слабом ускорении эта зависимость похожа на ту, что возникает в <a href="#mond">модифицированной ньютоновской динамике</a>.</p>
+        <p>Правила, коэффициенты и критерий записаны до чтения строк уже опубликованных таблиц. Порог 80 % мы выбрали для этого опыта. Он не задаёт статистическую значимость результата. Отдельно мы не оценивали неопределённости расстояния, наклона галактики и массы звёзд и газа.</p>
+        <p>Протоколы с точными условиями расчёта — <a href="/readers/shadows-of-spaces/shadows-prediction-v1.txt">первое правило (P1)</a> и <a href="/readers/shadows-of-spaces/shadows-prediction-v2.txt">второе правило (P2)</a>.</p>
+      </details>
+      <aside class="boundary">
+        <b>Граница наблюдения</b>
+        Оба правила провалили нашу проверку. Даже удачное совпадение скоростей ещё не указало бы на источник тени. Для этого нужны предсказания, по которым разные объяснения расходятся. Один из следующих вопросов — как та же модель предскажет искривление света у галактики?
+      </aside>
+    </section>
+
+    <section aria-labelledby="conversation">
+      <p class="num">05 · Мысленный опыт</p>
+      <h2 id="conversation">Вернёмся к собеседнику</h2>
+      <p>Вслед за <a href="#turing">Аланом Тьюрингом</a> ограничимся перепиской. Ты задаёшь двум собеседникам один и тот же вопрос про стакан. На этот раз ты умышленно пропускаешь одну подробность.</p>
+      <p>«В пустой стакан дважды налили воду. Теперь он полон на три четверти. Сколько налили во второй раз?»</p>
+      <p>В обоих окнах появляется одна и та же реплика.</p>
+      <blockquote>«Скажи, сколько воды было в стакане после первого раза».</blockquote>
+      <p>Один ответ написал твой друг, другой — нейросеть. Ты узнал, где чей. Изменилось ли твоё мнение о том, кто заметил недостающую деталь?</p>
+      <p>Предложение Алексея простое. <strong>Если мы договорились судить только по ответам, применим к обоим один критерий.</strong> В этом опыте оба собеседника запросили нужное измерение. Любому из них можно дать другую задачу и проверить, сумеет ли он снова найти, чего не хватает.</p>
+      <p>Но ведь о друге ты знаешь гораздо больше. Представь, что его короткое «всё нормально» тебя встревожило. Обычно он шутит, а тут ответил двумя словами. Тревогу вызвали и слова, и память о том, как он разговаривал с тобой раньше. Вот откуда в суждении появилась общая история.</p>
+      <p>Теперь разделим три вопроса, которые легко принять за один.</p>
+      <ul>
+        <li><strong>Что собеседник умеет?</strong> Можно дать ему новую задачу и проверить ответ.</li>
+        <li><strong>Что он переживает?</strong> Я слышу рассказ о переживании. Само переживание другого мне напрямую недоступно. Философы называют это <a href="#minds">проблемой других сознаний</a>.</li>
+        <li><strong>Что я называю жизнью?</strong> Если речь об обмене веществ или способности поддерживать работу организма, для проверки понадобятся <a href="#life">другие наблюдения</a>. Из одной переписки их не получить.</li>
+      </ul>
+      <p>Алексей допускает, что нейросети могут быть «живыми по-своему». Отсюда и вопрос к самому наблюдателю.</p>
+      <blockquote>Если друг при любом ответе останется для меня живым, а машина при любом ответе — неживой, что именно я проверяю своим вопросом?</blockquote>
+      <aside class="boundary">
+        <b>Граница аналогии</b>
+        Одинаковые реплики дают одинаковый результат в нашей задаче со стаканом. Они не доказывают, что у собеседников одинаковое внутреннее устройство или что оба что-то переживают. Само по себе различие в устройстве тоже не решает вопрос о переживании.
+      </aside>
+      <p>Для двух коробок мы нашли нужное действие — нажали обе кнопки сразу. Для стакана нашли нужный момент — между двумя порциями. В случае с собеседником вопрос пока открыт.</p>
+      <p class="opening">Какое наблюдение заставило бы тебя изменить своё мнение? И согласился бы ты на ту же проверку, если бы по другую сторону оказался ты сам?</p>
+    </section>
+
+    <section aria-labelledby="sources">
+      <p class="num">06 · Для дальнейшего чтения</p>
+      <h2 id="sources">На чьи работы мы опирались</h2>
+      <p>У каждого источника здесь своя роль. Эшби помогает поставить опыт, Тьюринг — сформулировать вопрос к собеседнику, а авторы SPARC дают возможность проверить наш расчёт. Все внешние тексты ниже на английском языке.</p>
+      <ol class="sources">
+        <li id="ashby"><a href="https://www.ashby.info/Ashby-Introduction-to-Cybernetics.pdf#page=49">У. Росс Эшби. «Введение в кибернетику», глава 6 «Чёрный ящик»</a> (1956, PDF). Что можно установить, меняя входные сигналы и записывая ответы. <a class="back" href="#black-box-title">↑ К опыту</a></li>
+        <li id="series"><a href="https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series">OpenStax. «Математический анализ», том 2, § 5.2 «Бесконечные ряды»</a>. Почему бесконечная сумма может иметь конечный предел. <a class="back" href="#lab-title">↑ К слоям</a></li>
+        <li id="nasa"><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-dark-matter/">NASA. «Хаббл» и тёмная материя</a>. Как движение вещества и искривление света помогают исследовать невидимую массу. <a class="back" href="#galaxies">↑ К галактикам</a></li>
+        <li id="sparc">Федерико Лелли, Стейси Макго и Джеймс Шомберт. <a href="https://arxiv.org/abs/1606.09251">Модели массы 175 дисковых галактик</a> (2016). В <a href="https://astroweb.case.edu/SPARC/">каталоге SPARC</a> собраны кривые вращения и оценки вкладов звёзд и газа. <a class="back" href="#p1">↑ К графику</a></li>
+        <li id="mond"><a href="https://arxiv.org/abs/1404.7661">Мордехай Милгром. «Теория MOND»</a> (2014). Другое объяснение поведения галактик при малых ускорениях. С ним полезно сравнить второе правило. <a class="back" href="#p2">↑ К сравнению</a></li>
+        <li id="turing"><a href="https://www.cs.princeton.edu/courses/archive/fall19/cos109/turingpaper.pdf">Алан Тьюринг. «Вычислительные машины и разум», § 1 «Игра в имитацию»</a> (1950, PDF). Как поставить вопрос о возможностях машины в форме переписки. Наш опыт с двумя одинаковыми ответами — отдельный мысленный эксперимент. <a class="back" href="#conversation">↑ К переписке</a></li>
+        <li id="minds"><a href="https://plato.stanford.edu/entries/other-minds/">Стэнфордская философская энциклопедия. «Другие сознания»</a>. На чём основана наша уверенность в том, что другие способны чувствовать. <a class="back" href="#conversation">↑ К собеседнику</a></li>
+        <li id="life"><a href="https://plato.stanford.edu/entries/life/">Стэнфордская философская энциклопедия. «Жизнь»</a>. Какие определения предлагают исследователи и почему им трудно договориться о пограничных случаях. <a class="back" href="#conversation">↑ К вопросу о жизни</a></li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/kernelpanic888/chertogi-razuma-research/blob/main/public/readers/shadows-of-spaces/index.html">Исходник</a>
+    <a href="/readers/corpus-interface/index.html">Корпус</a>
+    <p>Алексей Салкуцан предложил модель и поставил вопрос о едином критерии для человека и ИИ. Лина, ИИ-ассистент, подготовила текст и интерактивные опыты, формализовала математическую часть и проверила прогнозы P1 и P2.</p>
+    <a href="#top">↑ В начало</a>
+  </footer>
+  <script>
+    const byId = id => document.getElementById(id);
+    const keys = document.querySelectorAll('input[name="keys"]');
+
+    function paintBoxes() {
+      const mode = document.querySelector('input[name="keys"]:checked').value;
+      const lights = [mode !== '0', mode === '1' || mode === '2'];
+      lights.forEach((on, index) => {
+        const box = byId('box-' + (index + 1));
+        box.classList.toggle('lit', on);
+        box.querySelector('strong').textContent = on ? 'Горит' : 'Не горит';
+      });
+      byId('bulb-report').value = mode === '3'
+        ? 'Первая лампочка горит, вторая погасла. Теперь мы знаем, что правила у коробок разные.'
+        : mode === '0'
+          ? 'Обе лампочки погасли. Пока отличить коробки по свету нельзя.'
+          : 'Обе лампочки горят. Что будет, если нажать обе кнопки сразу?';
+    }
+
+    const slider = byId('layers');
+    const percent = new Intl.NumberFormat('ru', {style: 'percent', maximumFractionDigits: 8});
+    function paint() {
+      const n = slider.valueAsNumber;
+      const tail = 2 ** -n;
+      byId('n').value = n;
+      byId('accumulated').value = 1 - tail;
+      byId('readout').value = 'Учтено ' + percent.format(1 - tail) + '. Осталось ' + percent.format(tail) + '.';
+    }
+
+    const trace = byId('trace');
+    const observeFirst = byId('observe-first');
+    function paintTrace() {
+      const first = trace.value === 'forward' ? 2 : 1;
+      const quarters = ['0', '¼', '½', '¾'];
+      byId('first-reading').textContent = observeFirst.checked ? quarters[first] : '?';
+      byId('trace-result').value = observeFirst.checked
+        ? 'Сначала налили ' + quarters[first] + ' стакана. Затем долили ¾ − ' + quarters[first] + ' = ' + quarters[3 - first] + '.'
+        : 'Итог в обоих случаях равен ¾. Попробуй поменять порядок.';
+    }
+
+    keys.forEach(key => key.addEventListener('change', paintBoxes));
+    slider.addEventListener('input', paint);
+    trace.addEventListener('change', paintTrace);
+    observeFirst.addEventListener('change', paintTrace);
+    paintBoxes();
+    paintTrace();
+    paint();
+  </script>
+</body>
+</html>

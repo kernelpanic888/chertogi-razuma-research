@@ -1,0 +1,31 @@
+# Space Shadows · proof passport
+
+Source: `lean/TMI/SpaceShadows.lean`.
+SHA-256: `99e5709039c1bd4a8b8653d240c97c2abf5ab8f3cbd512fd3cdc4f36124fb5fa`.
+Toolchain: Lean 4.31.0-rc1 (repository pin).
+Checks: `lean lean/TMI/SpaceShadows.lean` and `lake build TMI.SpaceShadows` both exited 0.
+
+The audit covers the zero light weight, exact sum plus tail, the tail bound at every later finite resolution, eventual cutoff for every reciprocal tolerance, and the ten-layer 0.1% cutoff. Proof dependencies are confined to `propext` and `Quot.sound`. There are no unfinished proofs or custom axioms.
+
+The model uses exact natural-number numerators over powers of two. The cutoff is stated in cross-multiplied form. The light and gravitational weight rules are assumptions of this toy model. Physical projection laws, galaxy data and dark-matter identification are outside the checked scope.
+
+Aleksey Salkutsan proposed the model. Lina, AI assistant, implemented and checked the formalization.
+
+## Ordered-history extension
+
+Source: `lean/TMI/SpaceShadowHistory.lean`.
+SHA-256: `4ee0eac00b5e63b44472e99b9f5c3371f3a6aabd8a6c5c13a091112288cd4076`.
+Direct Lean check and `lake build TMI.SpaceShadowHistory` passed on the pinned toolchain.
+All three audited theorems are axiom-free. The exact witness uses quarter-units:
+`(2,1)` and `(1,2)`. The result concerns an observer given only the sum.
+It supplies neither an AR-01 factorization theorem nor an IF-MEM authenticity proof.
+
+## Intermediate observation
+
+Source: `lean/TMI/SpaceShadowObservation.lean`.
+SHA-256: `96d6944f414da8d804dfee34a9c7a52361b5d8480e3798c8cad15145d24cdcce`.
+Pinned Lean direct check and `lake build TMI.SpaceShadowObservation` exited 0.
+The three audited theorems use only `propext` and `Quot.sound`.
+For exact nonnegative integer contributions in a shared unit, the readings
+`(a, a+b)` uniquely recover `(a,b)`. Every nondecreasing pair of readings
+has such a reconstruction. Noise and source identity are outside the model.

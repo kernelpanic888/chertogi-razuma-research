@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>The Black Box Problem and the Shadows of Spaces</title>
+  <meta name="description" content="What can a reply tell us about whoever sent it? What can a galaxy’s rotation tell us about unseen matter? Explore two experiments, a mathematical model and a test using SPARC data.">
+  <link rel="alternate" hreflang="ru" href="/readers/shadows-of-spaces/">
+  <link rel="alternate" hreflang="en" href="/readers/shadows-of-spaces/en/">
+  <style>
+    :root {
+      --paper: #041511; --ink: #e7f4ed; --mute: #accabe; --mint: #99f0cc;
+      --line: #31574b; --gold: #f2d189; --red: #f5827d; --panel: #09241e;
+      --serif: Georgia, "Times New Roman", serif;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font: clamp(1.02rem, .97rem + .24vw, 1.14rem)/1.66 system-ui, sans-serif;
+      overflow-wrap: break-word;
+    }
+    h1, h2, h3, p, figure, blockquote, ul, ol, dl, fieldset { margin: 0 }
+    h1, h2, h3, blockquote, .lead { font-family: var(--serif); font-weight: 400; text-wrap: balance }
+    h1 { font-size: clamp(2.42rem, 5.85vw, 4.65rem); line-height: 1.035; letter-spacing: -.038em }
+    h1 em { color: var(--mint); font-weight: 400 }
+    h2 { font-size: clamp(1.88rem, 4.2vw, 2.65rem); line-height: 1.13; color: var(--mint); letter-spacing: -.022em }
+    h3 { font-size: clamp(1.34rem, 3vw, 1.68rem); line-height: 1.23; color: #fff3d4 }
+    a, a:visited { color: #fff; text-decoration: underline; text-underline-offset: .21em; text-decoration-thickness: 1px }
+    a:hover, summary:hover { color: var(--gold) }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+    [id] { scroll-margin-block-start: 1.3rem }
+    ::selection { color: #051912; background: var(--mint) }
+    header {
+      border-bottom: 1px solid var(--line); background:
+        radial-gradient(ellipse at 82% 45%, #103e324d, transparent 56%),
+        linear-gradient(110deg, #041511, #06211c);
+    }
+    .cover { max-width: 1090px; margin: auto; padding: 2rem clamp(1.1rem, 5vw, 3.8rem) 0 }
+    .eyebrow, .num, .boundary b, .kicker {
+      font: 600 .76rem/1.5 var(--mono); letter-spacing: .095em; text-transform: uppercase; color: var(--gold);
+    }
+    .eyebrow { display: flex; align-items: center; justify-content: space-between; gap: .75rem }
+    .edition { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; align-items: center }
+    .edition span:last-child { color: var(--mute) }
+    .languages { display: flex; flex: none; border: 1px solid #477461; letter-spacing: .04em; font-size: .82rem }
+    .languages > * { min-width: 44px; min-height: 44px; display: grid; place-items: center }
+    .languages [aria-current] { color: var(--paper); background: var(--gold) }
+    .languages a { color: var(--mint); text-decoration: none }
+    .languages a:hover { background: var(--panel); text-decoration: underline }
+    @media print { .languages { display: none } }
+    .hero { display: grid; align-items: center; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 1rem; padding: clamp(1.65rem, 4vw, 3.3rem) 0 }
+    .hero svg { display: block; width: 100%; height: auto }
+    .lead { margin-top: 1.3rem; max-width: 36ch; font-size: clamp(1.21rem, 2.2vw, 1.55rem); line-height: 1.4; color: #c6e4d7 }
+    nav { padding: .95rem 0 1.1rem; border-top: 1px solid var(--line); display: flex; gap: .55rem 1.45rem; flex-wrap: wrap; font-size: .91rem }
+    nav a, nav a:visited { color: var(--mint); text-decoration-color: #487564 }
+    main, footer { width: min(100% - 2.5rem, 744px); margin-inline: auto }
+    main > section { margin-block: clamp(2.6rem, 6vw, 4.1rem) }
+    main > section + section { border-top: 1px solid var(--line); padding-top: clamp(2rem, 5vw, 3.3rem) }
+    section > * + *, details > * + *, .lab > * + * { margin-top: 1.05rem }
+    section > h3 { margin-top: 2rem }
+    .num + h2 { margin-top: .52rem }
+    .opening { font: 400 clamp(1.32rem,3vw,1.63rem)/1.46 var(--serif); color: #fff3d4 }
+    .lab, .boundary { padding: clamp(1rem, 3.7vw, 1.65rem); margin-block: 1.65rem }
+    .lab { background: linear-gradient(135deg,#0b2b23,var(--panel)); border: 1px solid #396855 }
+    .boundary { border: 1px solid #c96563; border-left: 4px solid var(--red); background: #261b1a; color: #f8eae3 }
+    .boundary b { color: #ffaaa3; display: block; margin-bottom: .48rem }
+    .note, figcaption, .sources, footer, details { font-size: .935em; color: var(--mute) }
+    .gold, output, .formula { color: var(--gold); font-variant-numeric: tabular-nums }
+    fieldset { border: 0; padding: 0; min-width: 0 }
+    legend { padding: 0 0 .75rem; font-weight: 600 }
+    .switches, .boxes, .channels { display: grid; gap: .58rem; grid-template-columns: 1fr 1fr }
+    .switches { grid-template-columns: repeat(4,1fr) }
+    .switches label { position: relative; cursor: pointer }
+    .switches input { position: absolute; width: 1px; height: 1px; opacity: 0 }
+    .switches span, select {
+      background: #051c16; color: var(--ink); border: 1px solid #537d6d; border-radius: 3px;
+      padding: .63rem .55rem; font: inherit; font-size: .92em; min-height: 44px;
+    }
+    .switches span { display: grid; place-items: center; text-align: center; height: 100% }
+    .switches input:checked + span { background: var(--mint); color: #031f17; border-color: var(--mint); font-weight: 650 }
+    .switches input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 3px }
+    .switches label:hover span { border-color: var(--gold) }
+    .box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem .9rem;
+      padding: 1.1rem .5rem; border: 1px solid var(--line); background: #04130f;
+      font: .9rem/1.4 var(--mono); color: var(--mute);
+    }
+    .box strong { font-weight: 500; color: #f9f4e3 }
+    .lamp { width: 1rem; height: 1rem; border-radius: 50%; border: 1px solid #88998f; background: #24352e }
+    .lit .lamp { background: #ffe4a3; border-color: #fff6cf; box-shadow: 0 0 7px #ffe2a6, 0 0 20px #ffcb5388 }
+    .lit strong { color: var(--gold) }
+    .control, .label-line, footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem }
+    label, input, select, summary { cursor: pointer }
+    input, progress { accent-color: var(--gold) }
+    input[type=checkbox] { width: 1.15rem; height: 1.15rem; margin: 0 .5rem 0 0; vertical-align: -.16em }
+    .check { display: block; padding-block: .32rem }
+    input[type=range], progress { display: block; width: 100%; margin: 0; min-height: 1.2rem }
+    input[type=range] { height: 2.25rem }
+    .lab output { display: block }
+    .lab .value { font: 500 1.46rem var(--serif) }
+    .trace { display: grid; grid-template-columns: 1fr auto 1fr; gap: .75rem; align-items: center }
+    .trace div, .channels div { padding: .85rem; background: #061c17; border: 1px solid var(--line) }
+    .trace span, .channels span { color: var(--mute); display: block; font-size: .87em }
+    .trace strong, .channels strong { font: 400 1.55rem/1.4 var(--serif); color: var(--mint) }
+    .trace strong { font-size: 2rem }
+    .layers { color: var(--gold); font: 400 clamp(1.35rem, 3.6vw, 1.95rem)/1.35 var(--serif); text-align: center }
+    details { border-block: 1px solid var(--line); padding: .95rem 0 }
+    details summary { color: var(--mint); font-weight: 550 }
+    details[open] { padding-bottom: 1.35rem }
+    code { font: .89em/1.6 var(--mono); overflow-wrap: anywhere }
+    .plot { margin: 1.5rem 0; font-variant-numeric: tabular-nums }
+    .plot .kicker { color: var(--mute) }
+    .chart { margin: 1rem .3rem 0 2.35rem; position: relative; height: clamp(180px, 30vw, 255px) }
+    .chart svg { width: 100%; height: 100%; display: block; overflow: visible }
+    .chart path, .chart line, .chart polyline { vector-effect: non-scaling-stroke }
+    .y-ticks, .x-ticks { font: .81rem/1 var(--mono); color: var(--mute); display: flex }
+    .y-ticks { position: absolute; inset: -.405rem calc(100% + .55rem) -.405rem auto; flex-direction: column; justify-content: space-between; text-align: right }
+    .x-ticks { justify-content: space-between; margin: .55rem 0 0 2.1rem }
+    .x-label { font-size: .85rem; color: var(--mute); text-align: right; margin-top: .45rem }
+    .legend { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-top: .8rem; font-size: .91rem }
+    .legend span::before { content: ''; display: inline-block; vertical-align: .22em; width: 1.75rem; margin-right: .5rem; border-top: 2px solid var(--mint) }
+    .legend span + span::before { border-top: 2px dashed var(--gold) }
+    figcaption { margin-top: .8rem }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .94em }
+    caption { text-align: left; font-size: .92em; color: var(--mute); padding-bottom: .65rem }
+    th, td { padding: .65rem .5rem; text-align: right; border-bottom: 1px solid var(--line) }
+    th { font-weight: 550 }
+    th:first-child { text-align: left; padding-left: 0 }
+    thead { color: var(--mint); background: var(--panel) }
+    thead th:first-child { padding-left: .5rem }
+    blockquote { color: #fff2d6; font-size: clamp(1.45rem,3.8vw,2rem); line-height: 1.34; margin-block: 1.75rem }
+    .sources { padding-left: 1.5rem }
+    .sources li { padding-left: .3rem; margin-bottom: 1rem }
+    .sources li::marker { color: var(--gold); font: .84em var(--mono) }
+    .sources li:target { background: var(--panel); outline: .45rem solid var(--panel) }
+    .back { font-size: .85rem; margin-left: .45rem; white-space: nowrap }
+    footer { border-top: 1px solid var(--line); padding: 1.65rem 0 3rem; font-size: .9rem }
+    footer p { max-width: 62ch }
+    @media (max-width: 720px) {
+      .cover { padding-top: 1.25rem }
+      .hero { display: block; position: relative }
+      .hero svg { display: none }
+      .eyebrow { font-size: .69rem }
+      .switches { grid-template-columns: 1fr 1fr }
+      .box { flex-direction: column; gap: .52rem; font-size: .84rem }
+      .trace, .channels { gap: .45rem }
+      .trace div, .channels div { padding: .65rem }
+      .channels strong { font-size: 1.3rem }
+      nav { gap: .65rem 1.1rem }
+      .lab, .boundary { margin-inline: -.32rem }
+      .sources { padding-left: 1.2rem }
+    }
+    @media (max-width: 360px) {
+      main, footer { width: calc(100% - 2rem) }
+      .channels { grid-template-columns: 1fr }
+      th, td { padding-inline: .25rem }
+    }
+    @media print {
+      body, header, .lab, .boundary, .box, .trace div, .channels div, thead { background: white }
+      * { color: #111 !important }
+      .boundary { border-color: #ad3131 }
+      nav, .hero svg, .back, footer a { display: none }
+      .hero { display: block }
+      .chart, .boundary, table, .lab, h2, h3 { break-inside: avoid }
+      h2, h3 { break-after: avoid }
+      .chart polyline { stroke: #222 }
+    }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="cover">
+      <div class="eyebrow">
+        <div class="edition"><a href="/#shadows-of-spaces-entry">Chambers of the First Distinction</a><span>Research reader</span></div>
+        <div class="languages" role="group" aria-label="Reader language">
+          <a lang="ru" hreflang="ru" aria-label="Русский" href="/readers/shadows-of-spaces/">RU</a>
+          <span lang="en" aria-current="page" aria-label="English">EN</span>
+        </div>
+      </div>
+      <div class="hero">
+        <div>
+          <h1>The Black Box Problem <em>and the Shadows of Spaces</em></h1>
+            <p class="lead">What can we know about someone if all we see are their replies?</p>
+        </div>
+        <svg viewBox="0 0 320 268" aria-hidden="true">
+          <defs>
+            <radialGradient id="halo">
+              <stop stop-color="#f8d689" stop-opacity=".48"/><stop offset="1" stop-color="#f8d689" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="face" x2="1" y2="1">
+              <stop stop-color="#17483b"/><stop offset="1" stop-color="#041814"/>
+            </linearGradient>
+            <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse">
+              <path d="M21 0H0V21" fill="none" stroke="#77c2a4" stroke-opacity=".14"/>
+            </pattern>
+          </defs>
+          <path fill="url(#grid)" d="M0 0H320V268H0z"/>
+          <g fill="none" stroke="#649b89" stroke-width=".85">
+            <ellipse cx="166" cy="210" rx="128" ry="33" stroke-opacity=".52"/>
+            <ellipse cx="166" cy="210" rx="99" ry="25" stroke-opacity=".62"/>
+            <ellipse cx="166" cy="210" rx="66" ry="16"/>
+            <path d="M92 151V210M168 180V241M244 151V210M168 21V236" stroke-dasharray="3 5"/>
+          </g>
+          <g stroke="#91dac0" stroke-linejoin="round" stroke-width="1.1">
+            <path fill="#123d32" d="M92 71L168 42 244 71 168 100Z"/>
+            <path fill="#020c0a" d="M92 71L168 100V180L92 151Z"/>
+            <path fill="url(#face)" d="M244 71L168 100V180L244 151Z"/>
+          </g>
+          <g stroke="#83e5c4" fill="none" stroke-width="1.3">
+            <path d="M10 80H42L92 100M12 142H52L92 124"/>
+            <circle cx="10" cy="80" r="4"/><circle cx="12" cy="142" r="4"/>
+          </g>
+          <g stroke="#f4d293" fill="none">
+            <path d="M208 125L270 101H307M208 125V206" stroke-dasharray="3 4"/>
+            <path d="M208 125L270 101H307"/>
+            <ellipse cx="208" cy="206" rx="17" ry="5"/>
+          </g>
+          <circle cx="208" cy="125" r="34" fill="url(#halo)"/>
+          <circle cx="208" cy="125" r="5" fill="#ffe3a3"/>
+          <circle cx="307" cy="101" r="3" fill="#ffe3a3"/>
+        </svg>
+      </div>
+      <nav aria-label="Contents">
+        <a href="#black-box-title">The black box</a>
+        <a href="#history-title">Two histories</a>
+        <a href="#lab-title">Layers</a>
+        <a href="#galaxies">Galaxies</a>
+        <a href="#conversation">Humans and AI</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="black-box-title">
+      <p class="opening">“You there?” That’s what I text Dimon or Seryoga. I type the same two words into a chat with an AI.</p>
+      <p><strong>When did I decide there was someone on the other end?</strong></p>
+      <p>When I got a reply?<br>Or as soon as I asked the question?</p>
+      <p>When I write to another person, I take it for granted that I’m talking to a living being. When I write to a neural network, I have my doubts.</p>
+      <p>How did I draw that distinction before anyone had a chance to reply?</p>
+      <blockquote>Perhaps the first distinction arises in the observer, before anything on the other side has had a chance to reveal itself.</blockquote>
+      <p class="num">01 · Experiment</p>
+      <h2 id="black-box-title">What’s inside the black box?</h2>
+      <p>Let’s start by asking what we can learn from responses alone. Two buttons and a light will do.</p>
+      <p>You have two sealed boxes. Each has two buttons and a light. Press A on both boxes and both lights come on. Release A and press B. Again, both lights come on. Does that mean the two boxes are wired the same way?</p>
+      <figure class="lab" aria-labelledby="buttons-title">
+        <fieldset>
+          <legend id="buttons-title">Try the same buttons on both boxes</legend>
+          <div class="switches">
+            <label><input type="radio" name="keys" value="0"><span>Neither</span></label>
+            <label><input type="radio" name="keys" value="1" checked><span>A only</span></label>
+            <label><input type="radio" name="keys" value="2"><span>B only</span></label>
+            <label><input type="radio" name="keys" value="3"><span>Both at once</span></label>
+          </div>
+        </fieldset>
+        <div class="boxes">
+          <div class="box lit" id="box-1">Box 1<i class="lamp" aria-hidden="true"></i><strong>On</strong></div>
+          <div class="box lit" id="box-2">Box 2<i class="lamp" aria-hidden="true"></i><strong>On</strong></div>
+        </div>
+        <output id="bulb-report" aria-live="polite">Both lights are on. What happens if you press both buttons at once?</output>
+        <details>
+          <summary>How the experiment works</summary>
+          <p>The first light comes on when you press at least one button. The second comes on when you press exactly one. Only one of the four combinations lets you tell these rules apart.</p>
+          <p>Even with all four answers, what we know is how each box behaves in this experiment. Different circuits can follow the same rule.</p>
+        </details>
+      </figure>
+      <p>This is the <a href="#ashby">black box method described by W. Ross Ashby</a>. When we can’t see inside a system, we vary the inputs and record the outputs. Here the buttons are the inputs and the light is the output. In a conversation, a question and a reply play those roles.</p>
+      <p>In this reader, a <strong>shadow</strong> is the part of what happens that an observer can detect. Sometimes it’s enough to ask a different question. Sometimes you have to look a little earlier.</p>
+    </section>
+
+    <section aria-labelledby="history-title">
+      <p class="num">02 · Timing</p>
+      <h2 id="history-title">One shadow, two histories</h2>
+      <p>Imagine an empty measuring cup. Someone pours water into it twice, half a cup in one pour and a quarter in the other. By the time you arrive, the cup is three-quarters full. Which pour came first?</p>
+      <div class="lab">
+        <div class="control">
+          <label for="trace">Order of the pours</label>
+          <select id="trace">
+            <option value="forward">½ first, then ¼</option>
+            <option value="reverse">¼ first, then ½</option>
+          </select>
+        </div>
+        <div class="trace" aria-hidden="true">
+          <div><span>After the first pour</span><strong id="first-reading">?</strong></div>
+          <span class="gold">→</span>
+          <div><span>After the second pour</span><strong>¾</strong></div>
+        </div>
+        <label class="check" for="observe-first"><input id="observe-first" type="checkbox">Record the level after the first pour</label>
+        <output id="trace-result" aria-live="polite">The cup ends up ¾ full either way. Try reversing the order.</output>
+      </div>
+      <p>If the first reading was ¼ of a cup, the second pour added ¾ − ¼ = ½ a cup. Measuring the final level more precisely wouldn’t have helped. We needed a reading <em>at a different time</em>.</p>
+      <h3 id="relic-title">What survives at the boundary?</h3>
+      <p>The water level is a trace of something we missed. In <a href="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/activation-relic-shadow-boundary/">Activation Relic</a>, we ask what we can still observe when the source of an event is hidden from view.</p>
+      <p>Now imagine someone marked the level on the side of the cup after the first pour. Can we trust the mark? <a href="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/memory-of-a-boundary/">Memory of a Boundary</a> takes the question a step further. How can we record what happened, preserve the order of events and then verify the record?</p>
+      <aside class="boundary">
+        <b>Limits of the proof</b>
+        Two exact readings tell us how much water went in and in what order. The numbers alone can’t tell us who poured the water or who made the mark.
+      </aside>
+    </section>
+
+    <section aria-labelledby="lab-title">
+      <p class="num">03 · The model</p>
+      <h2 id="lab-title">What if infinitely many spaces cast a shadow?</h2>
+      <p>Let’s take the question from the kitchen to the cosmos. Imagine other spaces beyond the one we can observe. Call them layers and give each a number. For every layer <i>n</i>, there’s another one, <i>n</i> + 1.</p>
+      <p>Suppose no light reaches us from those layers, yet each one slightly alters the motion of matter in our space. We’ll call that effect a <strong>gravitational shadow</strong>. How large could it be if there were infinitely many layers?</p>
+      <p>Let the first layer contribute half a unit, the second a quarter, and each new layer half as much as the one before. At every step we cover half the remaining distance to one.</p>
+      <div class="lab">
+        <p class="layers" aria-label="One half plus one quarter plus one eighth plus one sixteenth, and so on">½ + ¼ + ⅛ + ¹⁄₁₆ + …</p>
+        <div class="channels">
+          <div><span>Light from layer <i>n</i></span><strong>ℓ<sub>n</sub> = 0</strong></div>
+          <div><span>Share of the shadow</span><strong>g<sub>n</sub> = 2<sup>−n</sup></strong></div>
+        </div>
+        <div class="label-line">
+          <label for="layers">How many layers should we count?</label>
+          <output class="value" id="n" for="layers">5</output>
+        </div>
+        <input id="layers" type="range" min="1" max="20" value="5">
+        <progress id="accumulated" max="1" value=".96875" aria-label="Fraction of the total accounted for"></progress>
+        <output id="readout" for="layers" aria-live="polite">We’ve counted 96.875% of the total. That leaves 3.125%.</output>
+      </div>
+      <p>After five layers, 1/32 remains. After ten, just 1/1024, or about 0.098%, is left. If we only need to be within one part in a thousand, we can stop at ten. Mathematicians call what’s left the <a href="#series">tail of the series</a>.</p>
+      <h3>How many sources are inside the box?</h3>
+      <p>Suppose a meter reads exactly one unit. In one box, a single source supplies the whole unit. In the other, we add up a half, a quarter, an eighth and so on forever. The reading is identical. Even a perfect meter can’t tell us how many sources are inside if all it measures is the sum.</p>
+      <details>
+        <summary>The mathematics and the Lean 4 proofs</summary>
+        <p>Let <i>N</i> be the number of layers we count. The first <i>N</i> contributions add up to <span class="formula">S<sub>N</sub> = 1 − 2<sup>−N</sup></span>. All the remaining contributions sum to <span class="formula">2<sup>−N</sup></span>. At <i>N</i> = 10, the remainder is exactly 0.09765625% of the limiting value.</p>
+        <p>Lean 4 is a program that checks mathematical proofs. In the TLFL library, the module <code>TMI.SpaceShadows</code> verifies the arithmetic of the sum and the remainder, including the cutoff at one part in a thousand.</p>
+        <p>Two other modules cover the measuring cup experiment. <code>TMI.SpaceShadowHistory</code> shows why no method can always recover the order from the sum alone. <code>TMI.SpaceShadowObservation</code> recovers both amounts in order from the first reading and the final total. Both modules use nonnegative whole numbers in a common unit. Here, that unit can be a quarter of a cup.</p>
+        <p>The <a href="/readers/shadows-of-spaces/proof.txt">TLFL verification record</a> lists the files, their checksums and the assumptions behind the proofs.</p>
+      </details>
+      <aside class="boundary">
+        <b>Limits of the model</b>
+        We chose the rule that halves each successive contribution. That choice explains why the sum is finite. The existence of other spaces remains a hypothesis. The tail measures how much we left out of the calculation. We have no grounds for calling that remainder dark matter.
+      </aside>
+    </section>
+
+    <section aria-labelledby="galaxies">
+      <p class="num">04 · Testing the predictions</p>
+      <h2 id="galaxies">How fast does a galaxy spin?</h2>
+      <p>Astronomers measure how fast stars and gas orbit a galaxy’s center at different distances from it. Plot those speeds against distance and you get a <strong>rotation curve</strong>. In many galaxies, matter near the outer edge moves faster than we would expect from the gravity of the visible stars and gas. That’s one piece of <a href="#nasa">evidence for dark matter</a>.</p>
+      <p>Could our shadow account for that motion? The fractions add up to one, but one <em>what</em>? To predict a speed in kilometers per second, we need a rule connecting the contribution of the layers to the gravitational pull of ordinary matter. We tried two.</p>
+      <p>We used published <a href="#sparc">measurements from the SPARC catalog</a>. Before looking at the rows, we set a test. A prediction counts as a match if it falls within twice the reported uncertainty of the measured speed. To pass, a rule must match at least 80% of the measurements in each galaxy we test.</p>
+      <h3 id="p1">Rule 1 · Double the gravitational pull</h3>
+      <p>Suppose the layers together contribute as much acceleration as the stars and gas do. That doubles the acceleration, so the circular speed rises by a factor of about 1.41. Let’s see how that works out for the spiral galaxy NGC 3198.</p>
+      <figure class="plot" aria-labelledby="plot-title">
+        <p class="kicker" id="plot-title">NGC 3198 · Speed in km/s</p>
+        <div class="chart">
+          <div class="y-ticks" aria-hidden="true"><span>180</span><span>120</span><span>60</span><span>0</span></div>
+          <svg viewBox="0 0 450 180" preserveAspectRatio="none" role="img" aria-labelledby="curve-title curve-desc">
+            <title id="curve-title">Observed speed and the prediction from Rule 1</title>
+            <desc id="curve-desc">At about six kiloparsecs from the center, the curves almost coincide. Farther out, the observed speed stays near 150 kilometers per second while the predicted speed drops to about 92.</desc>
+            <path d="M0 0H450M0 60H450M0 120H450M0 180H450M0 0V180M150 0V180M300 0V180M450 0V180" fill="none" stroke="#31574b" stroke-width="1"/>
+            <polyline fill="none" stroke="#99f0cc" stroke-width="2.6" stroke-linejoin="round" points="3.2,155.60 6.4,136.70 9.6,134.50 12.8,121.50 16.1,111.20 19.3,103.10 22.4,98.00 25.7,93.10 28.9,82.40 32.1,80.00 35.4,73.00 38.5,67.00 41.7,63.00 45.0,61.00 48.2,53.00 51.5,48.00 54.6,46.00 57.8,43.00 61.0,40.00 64.3,38.00 67.4,36.00 70.6,34.00 80.4,33.00 90.4,32.00 100.4,28.00 110.4,25.00 120.5,24.00 140.5,23.00 160.7,27.00 181.3,27.00 200.5,26.00 221.2,27.00 240.3,30.00 261.0,31.00 281.6,32.00 300.8,34.00 321.4,33.00 340.6,32.00 361.2,32.00 381.9,31.00 401.0,30.00 421.7,30.00 440.8,31.00"/>
+            <polyline fill="none" stroke="#f2d189" stroke-width="2.5" stroke-dasharray="7 5" stroke-linejoin="round" points="3.2,116.72 6.4,106.34 9.6,101.02 12.8,97.30 16.1,95.78 19.3,96.83 22.4,92.96 25.7,91.10 28.9,91.04 32.1,86.20 35.4,78.78 38.5,71.47 41.7,64.47 45.0,59.41 48.2,54.41 51.5,50.32 54.6,46.47 57.8,43.04 61.0,39.95 64.3,37.36 67.4,36.71 70.6,37.89 80.4,42.35 90.4,46.18 100.4,47.59 110.4,47.67 120.5,47.97 140.5,52.21 160.7,60.14 181.3,65.66 200.5,68.35 221.2,71.69 240.3,74.82 261.0,76.78 281.6,78.14 300.8,80.56 321.4,83.36 340.6,84.90 361.2,85.54 381.9,86.16 401.0,86.66 421.7,86.35 440.8,88.48"/>
+          </svg>
+        </div>
+        <div class="x-ticks" aria-hidden="true"><span>0</span><span>15</span><span>30</span><span>45</span></div>
+        <p class="x-label">Distance from the center (kpc)</p>
+        <div class="legend"><span>SPARC observations</span><span>P1 prediction</span></div>
+        <figcaption>Each line connects 43 points. A kiloparsec (kpc) is a unit of distance. We left the error bars off the graph for clarity and included the uncertainties when counting matches.</figcaption>
+      </figure>
+      <p>If we had looked only at the speed near 6 kpc, the first rule would have looked convincing. Farther out, the prediction falls away. At the outermost point, 44.08 kpc from the center, we predicted <strong>91.5 km/s</strong>. The measured speed was <strong>149 ± 3 km/s</strong>. We were off by 57.5 km/s. The allowed margin was just 6 km/s.</p>
+      <p>Across the galaxy, we matched <strong>18 of 43 measurements (41.9%)</strong>. We needed at least 35 to pass.</p>
+      <h3 id="p2">Rule 2 · Let the shadow fade more slowly</h3>
+      <p>What if the pull of ordinary matter weakens faster than the contribution from the layers as we move out through the galaxy? Suppose that doubling the distance reduces the pull of ordinary matter to a quarter of its original strength, while the extra pull falls only by half. Then the orbital speed could stay nearly constant far from the center.</p>
+      <p>We chose four other galaxies for the next test. In each one, we compared both rules against the same measurements.</p>
+      <table>
+        <caption>Measurements that fell within the tolerance</caption>
+        <thead><tr><th scope="col">Galaxy</th><th scope="col">Rule 1</th><th scope="col">Rule 2</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">CamB</th><td>3 of 9</td><td>0 of 9</td></tr>
+          <tr><th scope="row">D512-2</th><td>0 of 4</td><td>3 of 4</td></tr>
+          <tr><th scope="row">D564-8</th><td>1 of 6</td><td>0 of 6</td></tr>
+          <tr><th scope="row">D631-7</th><td>2 of 16</td><td>6 of 16</td></tr>
+        </tbody>
+      </table>
+      <p>The second rule did better in two galaxies and worse in the other two. Its best result was 3 out of 4, or 75%. Even there, it fell one match short.</p>
+      <details>
+        <summary>How to reproduce the P1 and P2 calculations</summary>
+        <p>For the first test of P1, we used every row of <code>NGC3198_rotmod.dat</code> in the <a href="https://astroweb.case.edu/SPARC/Rotmod_LTG.zip">SPARC Rotmod archive (ZIP)</a>. To compare P1 and P2, we excluded that file, sorted the remaining <code>*_rotmod.dat</code> filenames in ASCII order and took the first four.</p>
+        <p>Let <i>g</i> denote the gravitational acceleration due to ordinary matter and <i>r</i> the distance from the center. For circular motion, speed squared equals acceleration times radius. We convert the quantities to SI units. One kiloparsec is approximately 3.086 × 10<sup>19</sup> m.</p>
+        <p>We keep the signs of the tabulated velocity contributions from the gas, stellar disk and central bulge. Let <i>f</i>(<i>v</i>) = <i>v</i> · |<i>v</i>|. Then <span class="formula">gr = f(V<sub>gas</sub>) + 0.5 f(V<sub>disk</sub>) + 0.7 f(V<sub>bul</sub>)</span>. The coefficients 0.5 and 0.7 are the mass-to-light ratios we used for the disk and bulge, respectively.</p>
+        <p><strong>P1.</strong> Layer <i>n</i> adds <span class="formula">2<sup>−n</sup>g</span>. Including ordinary matter, the total acceleration is <span class="formula">2g</span>.</p>
+        <p><strong>P2.</strong> Layer <i>n</i> adds <span class="formula">2<sup>−n</sup>√(a₀g)</span>. The total acceleration is <span class="formula">g + √(a₀g)</span>, where <span class="formula">a₀ = 1.2 × 10<sup>−10</sup> m/s²</span>. At low accelerations, this resembles the relation that arises in <a href="#mond">modified Newtonian dynamics</a>.</p>
+        <p>We wrote down the rules, coefficients and scoring criterion before examining the rows of these already published tables. We chose the 80% threshold for this exercise. It carries no claim of statistical significance. We did not separately model uncertainties in distance, galaxy inclination or the masses of the stars and gas.</p>
+        <p>For the numerical calculation we used 1 kpc = 3.0856775814913673 × 10<sup>19</sup> m. A nonpositive value of <i>gr</i> counted as a miss. In the four-galaxy comparison we also counted a nonpositive radius or speed uncertainty as a miss. The original protocols for <a href="/readers/shadows-of-spaces/shadows-prediction-v1.txt" hreflang="ru">Rule 1 (P1)</a> and <a href="/readers/shadows-of-spaces/shadows-prediction-v2.txt" hreflang="ru">Rule 2 (P2)</a> are in Russian.</p>
+      </details>
+      <aside class="boundary">
+        <b>Limits of the observations</b>
+        Both rules failed our test. Even a close match would leave the source of the shadow unidentified. To distinguish between explanations, we need a prediction on which they disagree. How much, for instance, would this same model predict that a galaxy bends the light passing by it?
+      </aside>
+    </section>
+
+    <section aria-labelledby="conversation">
+      <p class="num">05 · Thought experiment</p>
+      <h2 id="conversation">Who’s on the other end?</h2>
+      <p>Let’s take a cue from <a href="#turing">Alan Turing</a> and stick to written messages. You send the same question about the measuring cup to two different chats. This time, you deliberately leave out a detail.</p>
+      <p>“Someone poured water into an empty measuring cup twice. Now it’s three-quarters full. How much water went in the second time?”</p>
+      <p>The same reply appears in both chat windows.</p>
+      <blockquote>“How much water was in the cup after the first pour?”</blockquote>
+      <p>One reply came from a friend, the other from a neural network. Now you find out which was which. Does that change your judgment about who spotted the missing detail?</p>
+      <p>Here’s what I propose. <strong>If we agree to judge by the replies alone, let’s use the same standard for both.</strong> Both asked for the measurement they needed. We could give each a new problem and see whether they can spot what’s missing again.</p>
+      <p>Of course, you know a lot more about your friend. Imagine getting a message that says “I’m fine.” It worries you. Your friend usually cracks a joke, and this time you got just two words. You’re reading those words in light of all the conversations you’ve had before. Your shared history is part of the evidence.</p>
+      <p>It’s easy to mistake three different questions for one.</p>
+      <ul>
+        <li><strong>What can they do?</strong> I can give them a new problem and check the answer.</li>
+        <li><strong>What do they experience?</strong> I can listen to someone describe an experience. I have no direct access to what it feels like to them. Philosophers call this the <a href="#minds">problem of other minds</a>.</li>
+        <li><strong>What do I mean by life?</strong> If I mean metabolism or the capacity of an organism to sustain itself, I need <a href="#life">other kinds of evidence</a>. A text exchange alone can’t supply it.</li>
+      </ul>
+      <p>I’m open to the possibility that neural networks are alive in their own way. That leaves me with a question about my own role as an observer.</p>
+      <blockquote>If nothing my friend says could convince me they aren’t alive, and nothing a machine says could convince me it is, what exactly am I testing when I ask the question?</blockquote>
+      <aside class="boundary">
+        <b>Limits of the analogy</b>
+        Both replies identify the missing measurement in our experiment. They don’t establish that both respondents work the same way inside or that both have subjective experiences. A difference in how they work doesn’t settle the question of experience either.
+      </aside>
+      <p>With the boxes, we found the right thing to do. We pressed both buttons at once. With the cup, we knew when to look. We needed a reading between the two pours. For the conversation, the question is still open.</p>
+      <p class="opening">What observation would change your mind? And would you agree to the same test if you were the one on the other end?</p>
+    </section>
+
+    <section aria-labelledby="sources">
+      <p class="num">06 · Further reading</p>
+      <h2 id="sources">The work we drew on</h2>
+      <p>Ashby helps us design the experiment. Turing helps us frame a question we can ask in writing. The SPARC team gives us the data to put our predictions to the test.</p>
+      <ol class="sources">
+        <li id="ashby"><a href="https://www.ashby.info/Ashby-Introduction-to-Cybernetics.pdf#page=49">W. Ross Ashby, <em>An Introduction to Cybernetics</em>, Chapter 6, “The Black Box”</a> (1956, PDF). What we can learn by varying the inputs and recording the responses. <a class="back" href="#black-box-title">↑ Experiment</a></li>
+        <li id="series"><a href="https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series">OpenStax, <em>Calculus Volume 2</em>, § 5.2, “Infinite Series”</a>. How an infinite sum can have a finite limit. <a class="back" href="#lab-title">↑ Layers</a></li>
+        <li id="nasa"><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-dark-matter/">NASA, “Hubble Dark Matter”</a>. How the motion of matter and the bending of light reveal unseen mass. <a class="back" href="#galaxies">↑ Galaxies</a></li>
+        <li id="sparc">Federico Lelli, Stacy S. McGaugh and James M. Schombert, <a href="https://arxiv.org/abs/1606.09251">“SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves”</a> (2016). The <a href="https://astroweb.case.edu/SPARC/">SPARC catalog</a> includes rotation curves and estimates of the contributions from stars and gas. <a class="back" href="#p1">↑ Graph</a></li>
+        <li id="mond"><a href="https://arxiv.org/abs/1404.7661">Mordehai Milgrom, “MOND theory”</a> (2014). An alternative account of how galaxies behave at low accelerations. Compare it with our second rule. <a class="back" href="#p2">↑ Comparison</a></li>
+        <li id="turing"><a href="https://www.cs.princeton.edu/courses/archive/fall19/cos109/turingpaper.pdf">Alan Turing, “Computing Machinery and Intelligence,” § 1, “The Imitation Game”</a> (1950, PDF). How a written exchange can help us investigate what a machine can do. The two identical replies in our example are a separate thought experiment. <a class="back" href="#conversation">↑ Conversation</a></li>
+        <li id="minds"><a href="https://plato.stanford.edu/entries/other-minds/"><em>Stanford Encyclopedia of Philosophy</em>, “Other Minds”</a>. What grounds our belief that others can feel? <a class="back" href="#conversation">↑ Other minds</a></li>
+        <li id="life"><a href="https://plato.stanford.edu/entries/life/"><em>Stanford Encyclopedia of Philosophy</em>, “Life”</a>. How researchers define life and why borderline cases are so hard to settle. <a class="back" href="#conversation">↑ Life</a></li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/kernelpanic888/chertogi-razuma-research/blob/main/public/readers/shadows-of-spaces/en/index.html">Source</a>
+    <a href="/readers/corpus-interface/index.html">Corpus</a>
+    <p>Aleksey Salkutsan proposed the model and asked whether we should judge humans and AI by the same standard. Lina, an AI assistant, prepared the text, English translation and interactive experiments, formalized the mathematics and tested predictions P1 and P2.</p>
+    <a href="#top">↑ Back to the top</a>
+  </footer>
+  <script>
+    const byId = id => document.getElementById(id);
+    const keys = document.querySelectorAll('input[name="keys"]');
+
+    function paintBoxes() {
+      const mode = document.querySelector('input[name="keys"]:checked').value;
+      const lights = [mode !== '0', mode === '1' || mode === '2'];
+      lights.forEach((on, index) => {
+        const box = byId('box-' + (index + 1));
+        box.classList.toggle('lit', on);
+        box.querySelector('strong').textContent = on ? 'On' : 'Off';
+      });
+      byId('bulb-report').value = mode === '3'
+        ? 'The first light is on and the second is off. Now we know the boxes follow different rules.'
+        : mode === '0'
+          ? 'Both lights are off. This setting gives us no way to tell the boxes apart.'
+          : 'Both lights are on. What happens if you press both buttons at once?';
+    }
+
+    const slider = byId('layers');
+    const percent = new Intl.NumberFormat('en', {style: 'percent', maximumFractionDigits: 8});
+    function paint() {
+      const n = slider.valueAsNumber;
+      const tail = 2 ** -n;
+      byId('n').value = n;
+      byId('accumulated').value = 1 - tail;
+      byId('readout').value = 'We’ve counted ' + percent.format(1 - tail) + ' of the total. That leaves ' + percent.format(tail) + '.';
+    }
+
+    const trace = byId('trace');
+    const observeFirst = byId('observe-first');
+    function paintTrace() {
+      const first = trace.value === 'forward' ? 2 : 1;
+      const quarters = ['0', '¼', '½', '¾'];
+      byId('first-reading').textContent = observeFirst.checked ? quarters[first] : '?';
+      byId('trace-result').value = observeFirst.checked
+        ? 'The first pour was ' + quarters[first] + ' cup. The second was ¾ − ' + quarters[first] + ' = ' + quarters[3 - first] + ' cup.'
+        : 'The cup ends up ¾ full either way. Try reversing the order.';
+    }
+
+    keys.forEach(key => key.addEventListener('change', paintBoxes));
+    slider.addEventListener('input', paint);
+    trace.addEventListener('change', paintTrace);
+    observeFirst.addEventListener('change', paintTrace);
+    paintBoxes();
+    paintTrace();
+    paint();
+  </script>
+</body>
+</html>
