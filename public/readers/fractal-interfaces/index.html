@@ -221,11 +221,34 @@
     #fiBar .fi-meta a {
       letter-spacing: 0.025em;
     }
+    #fiBar .fi-home {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 7px;
+      min-height: 36px;
+      white-space: nowrap;
+      text-decoration: underline;
+      text-decoration-color: #47765f;
+      text-underline-offset: 4px;
+    }
+    #fiBar .fi-home:hover {
+      color: #b6f4d2;
+      text-decoration-color: currentColor;
+    }
+    #fiBar .fi-home:focus-visible {
+      outline: 2px solid #ffda90;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    #fiBar .fi-home-short {
+      display: none;
+    }
     #fiBar .draft {
       color: #ffda90;
       border: 1px solid #906f3e;
       border-radius: 6px;
-      font-size: 13px;
+      font-size: 14px;
       letter-spacing: 0.04em;
       padding: 3px 10px;
       line-height: 1.55;
@@ -304,7 +327,7 @@
     html[lang="en"] .fi-wheel a {
       overflow-wrap: normal;
     }
-    @media (max-width: 780px) {
+    @media (max-width: 880px) {
       #fiBar {
         gap: 7px;
         padding: 9px 0;
@@ -314,21 +337,51 @@
         gap: 7px;
         flex-wrap: nowrap;
       }
+      #fiBar .fi-meta small {
+        display: none;
+      }
       #fiBar .fi-short {
         display: inline;
         color: #9be0be;
-      }
-      #fiBar .fi-meta small,
-      #fiBar .fi-meta > a:first-child {
-        display: none;
-      }
-      #fiBar .draft {
-        font-size: 12px;
-        padding: 3px 7px;
+        border-left: 1px solid #34574c;
+        padding-left: 9px;
+        margin-left: 2px;
+        white-space: nowrap;
       }
       #fiBar .langpair button {
         min-width: 38px;
       }
+    }
+    @media (max-width: 540px) {
+      #fiBar .fi-home-long {
+        display: none;
+      }
+      #fiBar .fi-home-short {
+        display: inline;
+      }
+      #fiBar .draft {
+        font-size: 13px;
+        padding: 3px 6px;
+      }
+    }
+    @media (max-width: 365px) {
+      #fiBar .fi-home svg {
+        display: none;
+      }
+      #fiBar .fi-meta {
+        font-size: 14px;
+        gap: 5px;
+      }
+      #fiBar .fi-short {
+        padding-left: 6px;
+        margin-left: 0;
+      }
+      #fiBar .langpair button {
+        min-width: 35px;
+        padding-inline: 6px;
+      }
+    }
+    @media (max-width: 780px) {
       html[lang="en"] #map button {
         font-size: clamp(11px, 3vw, 16px);
       }
@@ -348,26 +401,35 @@
   <header id="fiBar">
     <div class="fi-meta">
       <a
-        href="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/#research-entry"
-        data-ru-url="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/#research-entry"
+        class="fi-home"
+        aria-label="Главная карта Чертогов"
+        data-fi-label="2"
+        href="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/?lang=ru#research-entry"
+        data-ru-url="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/?lang=ru#research-entry"
         data-en-url="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/?lang=en#research-entry"
-        ><!--t2-->Чертоги Разума</a
+      >
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"
+          />
+        </svg>
+        <span class="fi-home-long"><!--t2-->Главная карта Чертогов</span>
+        <span class="fi-home-short"><!--t605-->Карта</span> </a
       ><a class="fi-short" href="#idea">FI-01</a
       ><small
         ><!--t3-->
         / FI-01 · Исследовательская карта · 17.12.2026</small
-      ><strong
-        style="
-          display: inline-block;
-          padding: 3px 10px;
-          border: 1px solid #906f3e;
-          border-radius: 6px;
-          color: #ffda90;
-          font-size: 14px;
-          letter-spacing: 0.04em;
-        "
-        ><!--t4-->Черновик</strong
-      >
+      ><strong class="draft"><!--t4-->Черновик</strong>
     </div>
     <nav class="langpair" data-fi-label="599" aria-label="Выбор языка">
       <button
@@ -6332,7 +6394,8 @@ SHA-256 Point.lean  2a1158d25972de2aa7e33e0948a0997d0f8bf6510b4646578e3db14d1ed4
         "Черновик · FI-01 · Фрактальные интерфейсы — Всё внутри точки",
         "Draft · FI-01 · Fractal Interfaces — Everything Within the Point",
       ],
-      2: ["Чертоги Разума", "Chambers of Reason"],
+      2: ["Главная карта Чертогов", "Chambers of Reason · Main map"],
+      605: ["Карта", "Map"],
       3: [
         "/ FI-01 · Исследовательская карта · 17.12.2026",
         "/ FI-01 · Research map · 17 Dec 2026",

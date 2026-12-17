@@ -16880,6 +16880,10 @@
         if (savedLanguage === "ru" || savedLanguage === "en")
           initialLanguage = savedLanguage;
       } catch {}
+      if (location.hash === "#research-entry") {
+        const requested = new URLSearchParams(location.search).get("lang");
+        if (requested === "ru" || requested === "en") initialLanguage = requested;
+      }
       applyLanguage(initialLanguage);
     </script>
     <style>
