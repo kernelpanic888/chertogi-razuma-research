@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Память витка · MT-01</title>
+<meta name="author" content="Aleksey Salkutsan">
+<meta name="description" content="Может ли существовать повторение, если ничто не способно сохранить различие между первым и вторым?">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/memory-of-a-turn/">
+<link rel="alternate" hreflang="ru" href="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/memory-of-a-turn/">
+<link rel="alternate" hreflang="en" href="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/memory-of-a-turn/en/">
+<meta property="og:title" content="Память витка">
+<meta property="og:description" content="Может ли существовать повторение, если ничто не способно сохранить различие между первым и вторым?">
+<meta property="og:url" content="https://chertogi-razuma-research.kernelpanic888.chatgpt.site/readers/memory-of-a-turn/">
+<meta property="og:type" content="article">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060b0a;color:#ecf5ed;font:18px/1.6 system-ui;--g:#67ffad;--y:#ffd179}main,header{width:min(1120px,91%);margin:auto}header,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}header{padding:21px 0;border-bottom:1px solid #263831}small,output,header,figcaption{font:12px/1.5 monospace;letter-spacing:.08em;color:var(--g)}h1,h2,blockquote{font:normal clamp(44px,6.6vw,88px)/1.04 Georgia;letter-spacing:-.043em;margin:24px 0}h2,blockquote{font-size:clamp(34px,4vw,54px)}em{color:var(--g)}p{color:#bdcdc5;max-width:60ch}section{display:grid;grid-template-columns:42% 54%;gap:4%;align-items:center;padding:64px 0;border-bottom:1px solid #23342d}figure{margin:0;background:radial-gradient(ellipse at 50% 40%,#0b251c,transparent 70%),#080f0e;border:1px solid #253e34;border-radius:20px;overflow:hidden}canvas{width:100%;display:block;aspect-ratio:1.28;touch-action:pan-y}figcaption{padding:16px 20px 0;color:#a6beb2}aside{padding:16px 20px 20px;border-top:1px solid #20352c;font-size:14px}button{background:#12221d;color:#dcf6e8;border:1px solid #345044;border-radius:30px;font:14px system-ui;padding:9px 14px;cursor:pointer}button:hover,button.active{background:var(--g);color:#062115}input{width:100%;accent-color:var(--g);margin:14px 0}b{color:var(--y);font-weight:500}code{color:var(--g);font-size:15px}article{max-width:710px;margin:75px auto}blockquote{margin:42px 0 90px}[hidden]{display:none!important}
+@media(max-width:780px){section{display:block;padding:36px 0}figure{margin-top:24px}body{font-size:16px}h1{font-size:56px}aside{padding:14px}button{padding:9px 11px;font-size:13px}header{font-size:10px}}
+#preface{margin:clamp(34px,6vw,76px) auto 0;padding-bottom:42px}
+#preface h1{font-size:clamp(42px,8vw,82px)}
+#preface h2{font-size:clamp(28px,4vw,40px);margin-top:42px}
+#preface blockquote{margin:30px 0;padding-left:22px;border-left:2px solid var(--g);font-size:clamp(25px,3vw,34px);line-height:1.24;letter-spacing:-.02em}
+#preface a{color:var(--g);font-size:15px;text-underline-offset:5px}
+#experiment{border-top:1px solid #263831}
+.koch-accent{color:#ff70ce}
+
+.limit{border-left:3px solid #ff626b;padding:2px 0 2px 18px;margin:26px 0;font-size:16px}
+.limit strong{color:#ff858b;display:block;margin-bottom:6px}
+.limit p{margin:0 0 8px;color:#edcfce}
+.limit a,#preface .limit a,#sources a{color:#83e5bb;text-underline-offset:4px;font-size:15px}
+#sources li{margin:14px 0;color:#bdcdc5}
+#sources ol{padding-left:24px}
+#sources{border-top:1px solid #263831;padding-top:24px}
+header a,footer a{color:inherit}footer{margin:50px 0;padding:24px 0;border-top:1px solid #264239;font-size:15px;color:#90dcb2}header a{text-decoration:none}</style>
+<header><a href="/#memory-of-a-turn-entry">← Φ &nbsp;│&nbsp; <span class="ru">ГЕОМЕТРИЯ ИНТЕРФЕЙСОВ</span><span class="en" hidden>INTERFACE GEOMETRY</span></a><button id="lang">EN</button></header>
+<main>
+<article id="preface">
+<div class="ru">
+<small>ПРЕДИСЛОВИЕ</small>
+<h1>Память <em>витка</em></h1>
+<h2>От уточки до геометрии различий</h2>
+<a href="#experiment">К интерактивной спирали ↓</a><br><a href="#limits-ru">Границы утверждений ↓</a> · <a href="#sources">Источники ↓</a>
+<p>Оля прислала мне мем. Слева предлагалось вырваться из сансары, круговорота рождения и смерти. Справа — 58 минут кататься на жёлтом катамаране-уточке. В скобках обещали, что будет очень весело.</p>
+<p>«Если честно, уточки могли б победить», — написал я. Но я ведь часто думаю о том, как разорвать круг. Оля спросила, разве само умение радоваться малому здесь и сейчас уже не разрывает его.</p>
+<p>Я дважды написал ей, что это хороший вопрос. Между этими сообщениями прошло одиннадцать минут.</p>
+<p>Потом, уже в разговоре с Линой, я сказал, что нам и правда не хватает хороших вопросов. И тут же получил ещё один.</p>
+<blockquote>Что должно остаться после этих 58 минут на утке, чтобы ты сказал «круг разорвался»?</blockquote>
+<p>Воспоминания?</p>
+<h2>В ту же реку</h2>
+<p>И тут я вдруг понял, как я сам читаю мысль, которую приписывают Гераклиту, о том, что в одну реку нельзя войти дважды. До сих пор я смотрел на воду. А ведь я ещё только подхожу к берегу, а уже помню, как в первый раз обожгло холодом ноги.</p>
+<p>Я могу снова войти в воду. Но пережить заново то утро я не могу. Оно доступно мне в воспоминании, и даже вспоминаю я его сейчас.</p>
+<h2>Парадокс реки и памяти</h2>
+<p>Тут я подумал, что нашёл способ всё-таки войти в одну реку дважды. Представим, что я забыл первое погружение. На берегу исчезли мои следы. Ни в реке, ни во мне, ни где-либо ещё не осталось ничего, по чему можно было бы узнать, что я уже здесь был.</p>
+<p>Я снова ступаю в воду.</p>
+<p>И тут я споткнулся о слово <em>«снова»</em>. Пока я рассказывал эту историю, я сам хранил память о первом погружении. А по условию я должен был забыть и его. Кто же тогда сосчитал до двух?</p>
+<blockquote>Может ли существовать повторение, если ничто не способно сохранить различие между первым и вторым?</blockquote>
+<p>Возможно, два события произошли, хотя установить это уже некому. Я захотел увидеть, как сам способ наблюдения влияет на то, сколько событий мы различаем.</p>
+<div id="limits-ru" class="limit"><strong>Граница интерпретации</strong><p>Во фрагменте B12 одна и та же река встречает входящих в неё новыми водами. Формулу о невозможности войти дважды передаёт Плутарх (B91a). Связь с памятью — моё прочтение. В мысленном опыте исчезают все следы первого события. Отсюда следует невозможность подтвердить повторение по следам. Вопрос о самом существовании повтора остаётся открытым.</p><a href="https://plato.stanford.edu/entries/heraclitus/" target="_blank" rel="noopener noreferrer">Гераклит, фрагменты B12 и B91a</a><br><a href="https://plato.stanford.edu/entries/memory-episprob/" target="_blank" rel="noopener noreferrer">Память как источник знания о прошлом</a></div>
+<h2>От реки к спирали</h2>
+<p>Я попробовал это нарисовать. Пусть за каждый оборот я возвращаюсь к тому же причалу. Место на карте то же. Если по вертикали откладывать число уже пройденных кругов, карандаш с каждым оборотом окажется чуть выше. Получится винтовая линия.</p>
+<p>А может ли целый виток повториться внутри маленького отрезка пути? Так мы дошли до фракталов и самоподобия. Мне захотелось узнать, можно ли в том, как я распоряжаюсь этими 58 минутами, разглядеть, как я распоряжаюсь всей своей жизнью.</p>
+<h2>Что делает память?</h2>
+<p>В первом рисунке я мог сколько угодно считать обороты. Лодка всё равно шла по одному маршруту. А что, если я помню, где на прошлом круге задел веслом камень, и теперь заранее беру шире? Тогда по изгибу сегодняшнего пути можно догадаться о вчерашнем событии.</p>
+<p>Я назвал это памятью витка. В тот момент мысль прозвучала у меня так.</p>
+<blockquote>Ты жив, пока оперируешь памятью, смещая траекторию собственного движения.</blockquote>
+<p>Я тут же перевернул эту мысль. Если потеряешь память, круг замкнётся? И что тогда умрёт? В этом слове я пытался нащупать границу собственного «я». Можно жить, утратив воспоминания. Можно и забыть про камень, а на следующем круге течение само отнесёт лодку в сторону.</p>
+<h2>Вид сверху</h2>
+<p>Когда мы с Линой построили спираль, я повернул её и посмотрел вдоль оси. Передо мной был замкнутый круг. Я только что видел расстояние между витками. Куда оно делось?</p>
+<p>Так мы вернулись к моей теории интерфейсов. Если интерфейс I показывает только положение лодки на карте, два разных состояния могут выглядеть одинаково.</p>
+<code>S₁ ≠ S₂, &nbsp; I(S₁) = I(S₂)</code>
+<p>Тогда я предложил ещё один рисунок. Что, если в момент записи воспоминания увеличивается и радиус? Смотрю с той же точки. Теперь вижу, как витки расходятся. Мы сами задали это правило и можем его выключить.</p>
+<p>Вот так вопрос Оли о маленькой радости привёл меня к геометрии различий. По дороге мы и сами сделали виток. Я вернулся к знакомому вопросу о том, что способен различить наблюдатель. Только теперь у меня в руках была жёлтая уточка.</p>
+<blockquote>Если для записи в память нужно различие, а память сама меняет следующий виток, то что первично — память или различие?</blockquote>
+</div>
+<div class="en" hidden lang="en">
+<small>PREFACE</small>
+<h1>The memory <em>of a turn</em></h1>
+<h2>From a yellow duck to the geometry of differences</h2>
+<a href="#experiment">Go to the interactive helix ↓</a><br><a href="#limits-en">Scope of claims ↓</a> · <a href="#sources">Sources ↓</a>
+<p>Olya sent me a meme. On the left, a chance to escape samsara, the cycle of birth and death. On the right, 58 minutes on a yellow duck-shaped pedal boat. A note in parentheses promised it would be great fun.</p>
+<p>“Honestly, the ducks could win,” I wrote. Still, I often think about how to break the cycle. Olya wondered whether finding joy in small things here and now might itself break it.</p>
+<p>I told her twice what a good question that was. Eleven minutes passed between those two messages.</p>
+<p>Later, talking to Lina, I said we really could use more good questions. I got another one straight away.</p>
+<blockquote>What would have to stay with you after those 58 minutes on the duck for you to say “I broke the cycle”?</blockquote>
+<p>Memories?</p>
+<h2>Into the same river</h2>
+<p>It suddenly struck me how I understood the saying attributed to Heraclitus about never stepping into the same river twice. I’d always been looking at the water. But before I even reach the bank, I can already remember the sting of cold water against my legs the first time.</p>
+<p>I can step into the water again. I can never live that particular morning over. I have it in memory, and even the act of remembering takes place now.</p>
+<h2>The paradox of the river and memory</h2>
+<p>Then I thought I’d found a way to step into the same river twice after all. Suppose I’ve forgotten the first time. My footprints have vanished from the bank. Nothing in the river, in me, or anywhere else bears any trace of my having been here before.</p>
+<p>I step into the water again.</p>
+<p>And there I stumbled over the word <em>“again.”</em> As I told the story, I’d been keeping the memory of that first dip alive myself. By my own rules, I had to forget it too. So who counted to two?</p>
+<blockquote>Can repetition exist if nothing can preserve the distinction between the first time and the second?</blockquote>
+<p>Perhaps both events took place even though nobody can establish that they did. I wanted to see how the way we observe affects how many events we can tell apart.</p>
+<div id="limits-en" class="limit"><strong>Limits of interpretation</strong><p>In fragment B12, fresh waters meet those who step into the same rivers. Plutarch reports the version about being unable to step in twice (B91a). The connection to memory is my reading. Erasing every trace rules out verifying repetition from those traces. Whether repetition occurred remains open.</p><a href="https://plato.stanford.edu/entries/heraclitus/" target="_blank" rel="noopener noreferrer">Heraclitus, fragments B12 and B91a</a><br><a href="https://plato.stanford.edu/entries/memory-episprob/" target="_blank" rel="noopener noreferrer">Epistemological Problems of Memory</a></div>
+<h2>From the river to the helix</h2>
+<p>I tried to draw it. Suppose I return to the same pier every lap. The spot on the map stays the same. If I plot the number of laps travelled on a vertical axis, the pencil ends up a little higher with every turn. It traces a helix.</p>
+<p>Could the pattern of an entire turn recur inside a tiny stretch of the path? That took us to fractals and self-similarity. I wondered whether the way I spend those 58 minutes might reveal how I spend my whole life.</p>
+<h2>What does memory do?</h2>
+<p>In my first drawing I could count laps forever and the boat would keep taking the same route. What if I remember where my paddle struck a rock last time and steer wide in advance? A bend in today’s path might give away something that happened yesterday.</p>
+<p>I called it the memory of a turn. Here’s how the thought came to me.</p>
+<blockquote>You’re alive as long as you can draw on memory to change your course.</blockquote>
+<p>I immediately turned the thought around. If I lost my memory, would the circle close? And what would die? I was trying to feel out the boundaries of my own sense of self. People can live on after losing memories. I could even forget the rock and have the current carry me clear of it on the next lap.</p>
+<h2>The view from above</h2>
+<p>Once Lina and I had drawn the helix, I turned it to look straight down its axis. A closed circle stared back at me. A moment ago I could see the distance between turns. Where had it gone?</p>
+<p>That brought us back to my theory of interfaces. If an interface I shows only the boat’s position on a map, two different states can look identical.</p>
+<code>S₁ ≠ S₂, &nbsp; I(S₁) = I(S₂)</code>
+<p>I suggested another drawing. What if the radius also grows as a memory is recorded? From the very same viewpoint, I can now see the turns spreading apart. We chose that rule ourselves. We can switch it off.</p>
+<p>That’s how Olya’s question about a small joy led me to the geometry of differences. We’d made a turn of our own. I was back at a familiar question about what an observer can distinguish. This time I had a yellow duck in my hands.</p>
+<blockquote>If recording a memory requires a difference, and memory itself changes the next turn, which comes first — memory or difference?</blockquote>
+</div>
+</article>
+<section id="experiment"><div>
+<small class="ru">ГЕОМЕТРИЯ ПОВТОРЕНИЯ</small><small class="en" hidden>THE GEOMETRY OF REPETITION</small>
+<div class="ru"><h2>Одна река, <em>три витка</em></h2><p>Представь, что ты снова у той же реки. На причале — жёлтая утка. В прошлый раз вы катались 58 минут. Сегодня ты уже знаешь, как смешно она скрипит на поворотах.</p><p>Что именно повторилось?</p><p>Посмотри на спираль сверху. Затем наклони её. <b>Три точки</b> отмечают один и тот же угол на разных витках. Включи расширение и снова посмотри сверху.</p></div>
+<div class="en" hidden><h2>One river, <em>three turns</em></h2><p>Imagine coming back to the same river. Same yellow duck at the pier. Last time you pedalled for 58 minutes. Today you already know the funny squeak it makes when you turn.</p><p>What exactly happened twice?</p><p>Look down the axis, then tilt the helix. <b>Three dots</b> mark the same angle on successive turns. Switch on expansion and look down again.</p></div>
+</div>
+<figure><figcaption id="status"></figcaption><canvas id="helix" aria-label="Винтовая линия / Helix"></canvas>
+<aside><label style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><input type="checkbox" id="expand" style="width:20px;height:20px;margin:0"><span class="ru">Расширять при записи памяти</span><span class="en" hidden>Expand when writing to memory</span></label><div class="row"><label for="angle"><span class="ru">Наклон</span><span class="en" hidden>Tilt</span></label><output id="degrees"></output></div><input id="angle" type="range" min="0" max="90" value="58">
+<div class="row"><button id="above">Сверху</button><button id="side">Объём</button><button id="motion">Ⅱ Пауза</button></div></aside></figure></section>
+<article>
+<div class="ru"><h2>Что видит интерфейс?</h2><p>Представь камеру над рекой. Она записывает только координаты лодки. Через полный оборот координаты совпадают. А ты помнишь прошлую поездку.</p><p>Введём третью координату. Пусть за каждый оборот она растёт на одну условную единицу. Получится винтовая линия.</p></div>
+<div class="en" hidden><h2>What can the interface see?</h2><p>A camera over the river records only the boat’s position. After a full turn the coordinates match. You remember the previous ride.</p><p>Add a third coordinate that grows by one unit per turn. The path becomes a helix.</p></div>
+<code>H(t) = (cos t, sin t, t / 2π)<br>I(x, y, z) = (x, y)<br>I(H(t + 2π)) = I(H(t))</code>
+<p class="ru">В этой модели высота считает пройденные круги. Для памяти это метафора. Мы забываем детали, а иногда и переосмысливаем прошлое. <em>Какие различия исчезают, когда мы говорим «опять то же самое»?</em></p>
+<p class="en" hidden>Height counts completed turns. Memory is more complicated. Details fade and we sometimes reinterpret the past. <em>Which differences disappear when we say “here we go again”?</em></p>
+<div class="ru"><h2>Когда расходятся витки?</h2>
+<p>Совпадение на экране говорит о том, что камера теряет высоту. Меняется ли при этом радиус — отдельный вопрос. Проверим твою гипотезу о записи памяти.</p>
+<code>r(t) = r₀ + α M(t), &nbsp; α &gt; 0</code>
+<p>Включи расширение. Первую десятую долю каждого оборота идёт запись. За это время M растёт на единицу и радиус увеличивается. До следующей записи он постоянен. Теперь даже сверху видны три золотые отметки. По расстоянию до центра можно прочесть, сколько записей уже сделано.</p></div>
+<div class="en" hidden><h2>When do the turns diverge?</h2>
+<p>The camera loses height information. Whether the radius changes is a separate question. Let’s test the idea that writing a memory changes the radius.</p>
+<code>r(t) = r₀ + α M(t), &nbsp; α &gt; 0</code>
+<p>Enable expansion. A write takes the first tenth of each turn. During that interval M increases by one and the radius grows. It then stays fixed until the next write. All three gold markers are now visible from above. Their distance from the centre tells you how many writes have been completed.</p></div>
+</article>
+<article><div class="ru"><div class="limit"><strong>Граница математического вывода</strong><p>При постоянном радиусе через оборот высота H увеличивается на единицу, а проекция I совпадает с прежней. Это следует из периодичности синуса и косинуса. Рост радиуса при записи мы задали сами. При α > 0 разность радиусов равна αΔM. По ней можно восстановить изменение счётчика в этой модели. Измерять так человеческую память оснований нет.</p><a href="https://mathworld.wolfram.com/CircularHelix.html" target="_blank" rel="noopener noreferrer">Параметризация круговой винтовой линии</a></div></div><div class="en" hidden><div class="limit"><strong>What the equations establish</strong><p>At constant radius, one turn raises the height coordinate by one while the projection I repeats, by periodicity of sine and cosine. We chose the radial growth rule. For α > 0 the radial difference is αΔM, so it encodes a change in the model’s counter. This gives us no measure of human memory.</p><a href="https://mathworld.wolfram.com/CircularHelix.html" target="_blank" rel="noopener noreferrer">Circular Helix</a></div></div></article>
+<section>
+<div>
+<div class="ru"><small>МЫСЛЕННЫЙ ЭКСПЕРИМЕНТ</small>
+<h2>Когда память <em>меняет путь</em></h2>
+<p>Представь, что на первом круге ты задел веслом камень. На следующем ты берёшь чуть шире. След первого круга теперь можно увидеть в форме второго.</p>
+<p>Проверим эту мысль на плоской спирали. Пусть за каждый оборот память добавляет единицу к радиусу. Сбрось память перед каждым оборотом. Затем добавь течение, которое сносит лодку вправо.</p></div>
+<div class="en" hidden><small>THOUGHT EXPERIMENT</small>
+<h2>When memory <em>changes the path</em></h2>
+<p>Imagine your paddle hitting a rock on the first lap. Next time you steer a little wider. The second lap now bears a visible trace of the first.</p>
+<p>Try a planar spiral. Let memory add one unit to the radius on every lap. Reset memory before each lap. Then add a current that carries the boat to the right.</p></div>
+<code>rₙ₊₁ = rₙ + Mₙ<br>xₙ₊₁ = xₙ + d</code>
+<p class="ru">Здесь M — поправка к радиусу из памяти, x — положение центра по горизонтали, d — снос за оборот.</p>
+<p class="en" hidden>M is the remembered adjustment to the radius, x is the horizontal position of the centre, and d is the drift per lap.</p>
+</div>
+<figure><figcaption id="lapInfo"></figcaption>
+<canvas id="trace" style="aspect-ratio:600/400" aria-label="Траектория за четыре оборота / Path over four laps"></canvas>
+<aside><div style="display:flex;flex-wrap:wrap;gap:8px"><button id="forget"></button><button id="current"></button></div>
+<p id="interpretation" aria-live="polite"></p></aside>
+</figure></section>
+<article class="ru"><small>ФИЛОСОФСКАЯ ГИПОТЕЗА</small>
+<blockquote>«Ты жив, пока оперируешь памятью, <em>смещая траекторию собственного движения</em>».</blockquote>
+<h2>А если память исчезнет?</h2>
+<p>У этой мысли есть пугающее продолжение. Если круг замкнулся и каждый раз я начинаю с нуля, в каком смысле прежний я ещё жив?</p>
+<p>В опыте выше даже при полном сбросе памяти течение уносит лодку. Чтобы повторилось всё движение, достаточно вернуть систему в то же полное состояние и повторить внешние условия при том же детерминированном правиле.</p>
+<p>Человек может потерять воспоминания и продолжать жить. Здесь «смерть» — метафора возможного разрыва личной истории. <em>Что связывает меня сегодняшнего со мной вчерашним, если сам я этой связи уже не помню?</em></p></article>
+<article class="en" hidden><small>PHILOSOPHICAL HYPOTHESIS</small>
+<blockquote>“You’re alive as long as you can draw on memory to <em>change your course.</em>”</blockquote>
+<h2>What if memory disappears?</h2>
+<p>There’s an unsettling thought here. If the circle closes and I start from scratch every time, in what sense is my former self still alive?</p>
+<p>Even with memory fully reset, the current carries the boat away. To repeat the entire motion, it suffices to restore the full state and replay the external conditions under the same deterministic rule.</p>
+<p>A person can lose memories and go on living. Here “death” is a metaphor for a possible break in a personal story. <em>What connects me to yesterday’s self if I can no longer remember the connection?</em></p></article>
+<article><div class="ru"><div class="limit"><strong>Граница модели и метафоры</strong><p>В плоском опыте путь замыкается за один оборот при Mₙ = 0 и d = 0. Для полного состояния s при фиксированном правиле F условие возврата через k шагов — Fᵏ(s) = s, где k ≥ 1. Сброс одной переменной такого возврата не гарантирует. Фраза «ты жив, пока…» выражает мою философскую позицию. Потеря воспоминаний сама по себе не доказывает прекращения жизни или исчезновения личности.</p><a href="https://www.math.stonybrook.edu/~oleg/mat150-spr16/lecture-6.pdf#page=1" target="_blank" rel="noopener noreferrer">Динамические системы и периодические точки</a><br><a href="https://plato.stanford.edu/entries/Identity-personal/" target="_blank" rel="noopener noreferrer">Тождество личности и критерий памяти</a></div></div><div class="en" hidden><div class="limit"><strong>Limits of the model and metaphor</strong><p>In the planar experiment the path closes after one turn when Mₙ = 0 and d = 0. Under a fixed map F, a full state s returns after k steps if Fᵏ(s) = s, with k ≥ 1. Resetting one variable cannot guarantee that return. “You’re alive as long as…” expresses a philosophical view. Memory loss alone establishes neither death nor the end of personal identity.</p><a href="https://www.math.stonybrook.edu/~oleg/mat150-spr16/lecture-6.pdf#page=1" target="_blank" rel="noopener noreferrer">Lecture 6. Dynamical Systems</a><br><a href="https://plato.stanford.edu/entries/Identity-personal/" target="_blank" rel="noopener noreferrer">Personal Identity</a></div></div></article>
+<section><div>
+<div class="ru"><small>САМОПОДОБИЕ</small><h2>А если заглянуть <em>внутрь?</em></h2><p>Увеличь кусочек гладкой спирали. Вблизи он всё больше похож на прямую. Чтобы увидеть повторение внутри повторения, построим другой узор.</p><p>На каждом шаге заменяй среднюю треть каждого отрезка двумя сторонами треугольника. Так строится кривая Коха.</p><p>Приблизь <b class="koch-accent">розовую четверть</b>. В ней на один шаг меньше деталей. В пределе каждая из четырёх частей точно повторяет целое в масштабе 1 : 3.</p></div>
+<div class="en" hidden><small>SELF-SIMILARITY</small><h2>What’s <em>inside?</em></h2><p>Zoom in on a smooth helix and it looks increasingly straight. To see repetition within repetition, let’s build a different pattern.</p><p>Replace the middle third of each segment with two sides of an equilateral triangle. Repeat to build the Koch curve.</p><p>Zoom in on the <b class="koch-accent">pink quarter</b>. It has one fewer level of detail. In the limit each of the four parts is an exact copy of the whole at one third the size.</p></div>
+</div>
+<figure><figcaption id="count"></figcaption><canvas id="koch" style="aspect-ratio:2" aria-label="Кривая Коха / Koch curve"></canvas><aside><div class="row"><label for="level"><span class="ru">Шаг построения</span><span class="en" hidden>Iteration</span></label><output id="step"></output></div><input id="level" type="range" min="1" max="6" value="4"><button id="zoom"></button></aside></figure></section>
+<article class="ru"><h2>Вернёмся к утке</h2><p>Винтовая линия повторяет форму со сдвигом. У логарифмической спирали поворот можно компенсировать изменением масштаба. В кривой Коха целое повторяется внутри своих частей.</p><p>А теперь представь, что за эти 58 минут ты несколько раз ловил себя на мысли «вот закончу все дела и тогда отдохну». И каждый раз вспоминал, что уже сидишь на утке.</p><blockquote>Может ли в этих <em>58 минутах</em> повториться рисунок целой жизни?</blockquote></article>
+<article class="en" hidden><h2>Back to the duck</h2><p>A helix repeats by translation after each turn. On a logarithmic spiral, scaling can compensate for rotation. On the Koch curve, the whole reappears within its parts.</p><p>Imagine catching yourself thinking “I’ll relax once everything is done” several times during the ride. Each time you remember you’re already on the duck.</p><blockquote>Could the pattern of a whole life recur in those <em>58 minutes?</em></blockquote></article>
+<article><div class="ru"><div class="limit"><strong>Граница аналогии</strong><p>На экране от одного до шести шагов построения кривой Коха. Точное повторение целого в каждой четверти относится к предельной кривой. У логарифмической спирали r = a exp(bθ) поворот на угол φ связан с масштабом exp(bφ). В нашей модели радиус растёт только во время записи. Сходство 58 минут с целой жизнью остаётся вопросом для читателя.</p><a href="https://mathworld.wolfram.com/KochSnowflake.html" target="_blank" rel="noopener noreferrer">Снежинка Коха и построение её сторон</a><br><a href="https://mathworld.wolfram.com/LogarithmicSpiral.html" target="_blank" rel="noopener noreferrer">Логарифмическая спираль</a></div></div><div class="en" hidden><div class="limit"><strong>Limits of the analogy</strong><p>The screen shows one to six construction steps. Exact copies of the whole within each quarter belong to the limiting Koch curve. For a logarithmic spiral r = a exp(bθ), advancing the angle by φ scales the radius by exp(bφ). Our radius grows only during a write. Whether 58 minutes echo a whole life is a question for the reader.</p><a href="https://mathworld.wolfram.com/KochSnowflake.html" target="_blank" rel="noopener noreferrer">Koch Snowflake</a><br><a href="https://mathworld.wolfram.com/LogarithmicSpiral.html" target="_blank" rel="noopener noreferrer">Logarithmic Spiral</a></div></div></article>
+<article id="sources"><div class="ru"><h2>Источники</h2><ol><li><a href="https://plato.stanford.edu/entries/heraclitus/" target="_blank" rel="noopener noreferrer">Гераклит, фрагменты B12 и B91a</a><br>Stanford Encyclopedia of Philosophy</li><li><a href="https://plato.stanford.edu/entries/memory-episprob/" target="_blank" rel="noopener noreferrer">Память как источник знания о прошлом</a><br>Stanford Encyclopedia of Philosophy</li><li><a href="https://mathworld.wolfram.com/CircularHelix.html" target="_blank" rel="noopener noreferrer">Параметризация круговой винтовой линии</a><br>Wolfram MathWorld</li><li><a href="https://www.math.stonybrook.edu/~oleg/mat150-spr16/lecture-6.pdf#page=1" target="_blank" rel="noopener noreferrer">Динамические системы и периодические точки</a><br>Stony Brook University · PDF</li><li><a href="https://plato.stanford.edu/entries/Identity-personal/" target="_blank" rel="noopener noreferrer">Тождество личности и критерий памяти</a><br>Stanford Encyclopedia of Philosophy</li><li><a href="https://mathworld.wolfram.com/KochSnowflake.html" target="_blank" rel="noopener noreferrer">Снежинка Коха и построение её сторон</a><br>Wolfram MathWorld</li><li><a href="https://mathworld.wolfram.com/LogarithmicSpiral.html" target="_blank" rel="noopener noreferrer">Логарифмическая спираль</a><br>Wolfram MathWorld</li></ol></div><div class="en" hidden><h2>Sources</h2><ol><li><a href="https://plato.stanford.edu/entries/heraclitus/" target="_blank" rel="noopener noreferrer">Heraclitus, fragments B12 and B91a</a><br>Stanford Encyclopedia of Philosophy</li><li><a href="https://plato.stanford.edu/entries/memory-episprob/" target="_blank" rel="noopener noreferrer">Epistemological Problems of Memory</a><br>Stanford Encyclopedia of Philosophy</li><li><a href="https://mathworld.wolfram.com/CircularHelix.html" target="_blank" rel="noopener noreferrer">Circular Helix</a><br>Wolfram MathWorld</li><li><a href="https://www.math.stonybrook.edu/~oleg/mat150-spr16/lecture-6.pdf#page=1" target="_blank" rel="noopener noreferrer">Lecture 6. Dynamical Systems</a><br>Stony Brook University · PDF</li><li><a href="https://plato.stanford.edu/entries/Identity-personal/" target="_blank" rel="noopener noreferrer">Personal Identity</a><br>Stanford Encyclopedia of Philosophy</li><li><a href="https://mathworld.wolfram.com/KochSnowflake.html" target="_blank" rel="noopener noreferrer">Koch Snowflake</a><br>Wolfram MathWorld</li><li><a href="https://mathworld.wolfram.com/LogarithmicSpiral.html" target="_blank" rel="noopener noreferrer">Logarithmic Spiral</a><br>Wolfram MathWorld</li></ol></div></article>
+<footer><p>MT-01 · Алексей Салкуцан · 18 декабря 2026 · Интерактивное эссе<br>Замысел и рассказ — Алексей Салкуцан. Лина, ИИ-ассистент, помогла с редактурой, переводом и интерактивными моделями.</p>
+<a href="/#memory-of-a-turn-entry">← Журнал</a> ·
+<a href="/readers/corpus-interface/index.html">Карта корпуса</a> ·
+<a href="/readers/fractal-interfaces/">Фрактальные интерфейсы</a> ·
+<a href="/readers/memory-of-a-turn/index.html" download="memory-of-a-turn-ru.html" data-source="https://github.com/kernelpanic888/chertogi-razuma-research/blob/main/public/readers/memory-of-a-turn/index.html">Исходный HTML</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), tau=Math.PI*2, green='#67ffad', gold='#ffd179';
+let english=false, running=!matchMedia('(prefers-reduced-motion: reduce)').matches, phase=0, closeUp=false;
+const tr=(a,b)=>english?b:a;
+function sheet(id,height){
+ const canvas=$(id), ctx=canvas.getContext('2d'), width=Math.round(canvas.clientWidth*devicePixelRatio);
+ if(canvas.width!==width){canvas.width=width;canvas.height=Math.round(width*height/600)}
+ ctx.setTransform(width/600,0,0,width/600,0,0);
+ ctx.clearRect(0,0,600,height);
+ return ctx
+}
+function line(ctx,points,color,size=1){
+ ctx.beginPath();for(const [x,y] of points)ctx.lineTo(x,y);
+ ctx.strokeStyle=color;ctx.lineWidth=size;ctx.stroke()
+}
+function draw(){
+ const ctx=sheet('helix',469), angle=+$('angle').value*Math.PI/180;
+ const sin=Math.sin(angle), cos=Math.cos(angle);
+ const project=(x,y,z)=>[300+x,235+y*cos-z*sin];
+ const point=t=>{
+  const turns=t/tau;
+  const progress=Math.min(1,(turns%1)*10);
+  const memory=Math.floor(turns)+progress;
+  const radius=$('expand').checked?70+32*memory:166;
+  return project(radius*Math.cos(t),radius*Math.sin(t),98*(turns-1.5))
+ };
+ for(let k=-4;k<=4;k++){
+ line(ctx,[project(k*50,-200,0),project(k*50,200,0)],'#183c30');
+ line(ctx,[project(-200,k*50,0),project(200,k*50,0)],'#183c30')
+ }
+ ctx.setLineDash([4,6]);line(ctx,[project(0,0,-227),project(0,0,227)],'#578271');
+ const dots=[0,1,2].map(n=>point((n+.125)*tau));
+ line(ctx,dots,'#c69a55');ctx.setLineDash([]);
+ for(let k=0;k<6;k++){
+ const path=Array.from({length:121},(_,i)=>point((k+i/120)*Math.PI));
+ ctx.shadowColor=green;ctx.shadowBlur=9;
+ line(ctx,path,k%2?'#33ac7b':green,2.7);ctx.shadowBlur=0
+ }
+ function dot([x,y],color,r){
+ ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=14;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();ctx.shadowBlur=0
+ }
+ dots.forEach(p=>dot(p,gold,6));dot(point(phase),'white',5)
+}
+function fractal(){
+ const ctx=sheet('koch',300), n=+$('level').value;
+ let points=[[0,0],[1,0]];
+ for(let i=0;i<n;i++){
+ const next=[];
+ for(let j=1;j<points.length;j++){
+ const [x,y]=points[j-1], dx=(points[j][0]-x)/3, dy=(points[j][1]-y)/3;
+ next.push([x,y],[x+dx,y+dy],[x+1.5*dx+Math.sqrt(3)*dy/2,y+1.5*dy-Math.sqrt(3)*dx/2],[x+2*dx,y+2*dy])
+ }
+ points=[...next,[1,0]]
+ }
+ const quarter=4**(n-1), scale=closeUp?1560:520;
+ const path=points.map(([x,y])=>[40+x*scale,220+y*scale]);
+ ctx.lineJoin='round';ctx.shadowBlur=7;ctx.shadowColor=green;
+ if(!closeUp)line(ctx,path.slice(quarter),green,2);
+ const accent=getComputedStyle(document.querySelector('.koch-accent')).color;
+ ctx.shadowColor=accent;
+ line(ctx,path.slice(0,quarter+1),accent,2.5);
+ $('step').value=n+' / 6';
+ $('count').textContent=(closeUp?'×3':'×1')+'  ·  '+(closeUp?quarter:4**n)+tr(' ОТР.',' SEGMENTS');
+ $('zoom').textContent=closeUp?tr('← Вся кривая','← Full curve'):tr('Приблизить часть ×3','Zoom in ×3')
+}
+let remembers=true, drifting=false;
+function drawMemory(){
+ const ctx=sheet('trace',400);
+ const memory=Number(remembers), drift=Number(drifting);
+ const unit=26, start=300-2*unit*drift;
+ const path=[];
+ for(let i=0;i<=960;i++){
+  const laps=i/240;
+  const radius=70+unit*memory*laps;
+  path.push([start+unit*drift*laps+radius*Math.sin(tau*laps),200-radius*Math.cos(tau*laps)]);
+ }
+ ctx.setLineDash([4,6]);
+ line(ctx,[[50,200],[550,200]],'#476c5e');
+ line(ctx,[[start,20],[start,380]],'#476c5e');
+ ctx.setLineDash([]);
+ ctx.shadowColor=green;ctx.shadowBlur=9;
+ line(ctx,path,green,3);
+ ctx.shadowColor=gold;ctx.fillStyle=gold;
+ for(let i=0;i<=960;i+=240){
+  ctx.beginPath();ctx.arc(...path[i],5,0,tau);ctx.fill()
+ }
+ $('lapInfo').textContent=tr('4 ОБОРОТА','4 LAPS')+'   ·   M = '+memory+'   ·   d = '+drift;
+ $('forget').textContent=remembers?tr('Сбросить память','Reset memory'):tr('Вернуть память','Restore memory');
+ $('current').textContent=drifting?tr('Убрать течение','Stop current'):tr('Добавить течение','Add current');
+ let result=tr('Радиус растёт. Золотые точки отмечают начало пути и конец каждого оборота.','The radius grows. Gold dots mark the start and the end of each lap.');
+ if(!remembers) result=tr('Круг замкнулся. Все пять отметок совпали.','The circle closes. All five markers coincide.');
+ if(drifting) result=remembers?tr('Радиус растёт, а течение сдвигает центр вправо.','The radius grows as the current shifts the centre to the right.'):tr('Память сброшена. Радиус постоянен, но течение каждый раз смещает лодку.','Memory resets. The radius stays constant, but the current shifts the boat on every lap.');
+ $('interpretation').textContent=result;
+}
+$('forget').onclick=()=>{remembers=!remembers;drawMemory()};
+$('current').onclick=()=>{drifting=!drifting;drawMemory()};
+function refresh(){
+ 
+ $('above').textContent=tr('Сверху','Top');$('side').textContent=tr('Объём','3D');
+ $('motion').textContent=running?tr('Ⅱ Пауза','Ⅱ Pause'):tr('▷ Пуск','▷ Play');
+ $('degrees').value=$('angle').value+'°';
+ const flat=+$('angle').value===0;
+ $('above').classList.toggle('active',flat);$('side').classList.toggle('active',!flat);
+ $('status').textContent=$('expand').checked
+ ? tr('3 ЗАПИСИ  ·  3 РАДИУСА','3 WRITES  ·  3 RADII')
+ : flat?tr('ПРОЕКЦИЯ  ·  1 ПОЗИЦИЯ','PROJECTION  ·  1 POSITION'):tr('ВИНТОВАЯ ЛИНИЯ  ·  3 ВИТКА','HELIX  ·  3 TURNS');
+ draw();fractal();drawMemory()
+}
+function applyLanguage(){
+ const language=tr('ru','en');
+ document.documentElement.lang=language;
+ document.title=tr('Память витка','The memory of a turn');
+ $('lang').textContent=tr('EN','RU');
+ document.querySelectorAll('.ru, .en').forEach(block=>{
+  block.hidden=!block.classList.contains(language);
+ });
+}
+$('lang').onclick=()=>{
+ const fragment=location.hash.replace(/^#limits-(ru|en)$/,english?'#limits-ru':'#limits-en');
+ if(location.protocol==='file:'){english=!english;applyLanguage();refresh();return}
+ location.assign('/readers/memory-of-a-turn/'+(english?'':'en/')+fragment);
+};
+applyLanguage();
+$('above').onclick=()=>{$('angle').value=0;refresh()};
+$('side').onclick=()=>{$('angle').value=58;refresh()};
+$('motion').onclick=()=>{running=!running;refresh()};
+$('expand').onchange=refresh;
+$('angle').oninput=refresh;$('level').oninput=fractal;
+$('zoom').onclick=()=>{closeUp=!closeUp;fractal()};
+window.onresize=refresh;refresh();
+let last=performance.now();
+function frame(now){
+ if(running && $('helix').getBoundingClientRect().bottom>0){
+ phase=(phase+Math.min(now-last,80)*tau/9000)%(3*tau);draw()
+ }
+ last=now;requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
+</script></html>
